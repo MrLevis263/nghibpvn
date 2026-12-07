@@ -1,0 +1,3457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Chấm Công" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" id="iosThemeColor" content="#f3f9f6" />
+  <title>Chấm Công & Kế Hoạch Nghỉ — Cloud Live</title>
+  <style>
+    /* ==========================================================================
+       1. HỆ THỐNG MÀU PASTEL & BIẾN GIAO DIỆN (4 BẢNG MÀU DỊU MẮT)
+       ========================================================================== */
+    :root {
+      --bg-page: #f3f9f6;
+      --bg-surface: #ffffff;
+      --bg-soft: #e7f3ee;
+      --bg-hover: #d8ece4;
+      --primary: #2c8a68;
+      --primary-soft: #cdebe0;
+      --primary-text: #17523c;
+      --accent: #e07a5f;
+      --text-main: #1f2e28;
+      --text-muted: #5c7369;
+      --border: #d2e6dd;
+      --shadow: 0 6px 20px rgba(31, 46, 40, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="peach"] {
+      --bg-page: #fdf6f2;
+      --bg-surface: #ffffff;
+      --bg-soft: #faebe3;
+      --bg-hover: #f4dcd0;
+      --primary: #d96b43;
+      --primary-soft: #fbdcd0;
+      --primary-text: #7d3318;
+      --accent: #3d7a8a;
+      --text-main: #33241e;
+      --text-muted: #7a6258;
+      --border: #edd7cc;
+      --shadow: 0 6px 20px rgba(51, 36, 30, 0.05);
+    }
+
+    [data-theme="lavender"] {
+      --bg-page: #f6f4fc;
+      --bg-surface: #ffffff;
+      --bg-soft: #ece8f8;
+      --bg-hover: #dfd8f3;
+      --primary: #6b4fbb;
+      --primary-soft: #e2daf7;
+      --primary-text: #3b2673;
+      --accent: #d46a92;
+      --text-main: #262036;
+      --text-muted: #665d7d;
+      --border: #dcd4ef;
+      --shadow: 0 6px 20px rgba(38, 32, 54, 0.05);
+    }
+
+    [data-theme="sky"] {
+      --bg-page: #f1f7fc;
+      --bg-surface: #ffffff;
+      --bg-soft: #e3eff9;
+      --bg-hover: #d1e4f5;
+      --primary: #2b7bb9;
+      --primary-soft: #d1e7f8;
+      --primary-text: #154973;
+      --accent: #e08e45;
+      --text-main: #1d2b38;
+      --text-muted: #586e82;
+      --border: #cde0f0;
+      --shadow: 0 6px 20px rgba(29, 43, 56, 0.05);
+    }
+
+    /* ==========================================================================
+       2. RESET & BỐ CỤC CHUNG (TỐI ƯU CẢM ỨNG & SAFE-AREA CHO IOS)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+      opacity: 0.88;
+    }
+
+    .container {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* ==========================================================================
+       3. HEADER SIÊU GỌN & THANH ĐIỀU HƯỚNG 3 TAB
+       ========================================================================== */
+    .header-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .cloud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .cloud-pill.live {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .cloud-pill.live .cloud-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .cloud-pill.syncing {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .cloud-pill.syncing .cloud-dot {
+      background: #d97706;
+    }
+
+    .cloud-pill.error {
+      background: #ffe4e6;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+
+    .cloud-pill.error .cloud-dot {
+      background: #e11d48;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .theme-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+    }
+
+    .theme-dot.active {
+      transform: scale(1.2);
+      outline: 2px solid var(--text-main);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-surface);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 9px 15px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       4. BUTTONS, CONTROLS, BADGES & CARDS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.83rem;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+    .btn-soft:hover { background: var(--bg-hover); }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { background: var(--bg-soft); }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .btn-danger:hover { background: #fecaca; }
+
+    .btn-lock {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .btn-lock:hover { background: #fde68a; }
+
+    .btn-unlocked {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+    .btn-unlocked:hover { background: #bbf7d0; }
+
+    button:disabled, input:disabled, select:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .readonly-banner {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      color: #92400e;
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+
+    .control {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      font-size: 0.84rem;
+    }
+
+    .control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bg-normal  { background: #e0f2fe; color: #0369a1; }
+    .bg-rest    { background: #fef3c7; color: #b45309; }
+    .bg-holiday { background: #ffe4e6; color: #be123c; }
+    .bg-leave   { background: #ede9fe; color: #5b21b6; }
+    .bg-work    { background: #dcfce7; color: #166534; }
+
+    /* ==========================================================================
+       5. TAB 1: THANH CÔNG CỤ & MA TRẬN LỊCH THÁNG TỔNG HỢP
+       ========================================================================== */
+    .att-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-apply-bar {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .matrix-wrapper {
+      overflow-x: auto;
+      max-height: 68vh;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .matrix-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.78rem;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 6px;
+      vertical-align: middle;
+    }
+
+    .matrix-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      background: var(--bg-soft);
+      text-align: center;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .matrix-table thead tr:nth-child(2) th {
+      top: 31px;
+      z-index: 11;
+    }
+
+    .col-sticky-code {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: var(--bg-surface);
+      min-width: 68px;
+      max-width: 68px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .col-sticky-name {
+      position: sticky;
+      left: 68px;
+      z-index: 10;
+      background: var(--bg-surface);
+      min-width: 155px;
+      max-width: 155px;
+      box-shadow: 3px 0 6px rgba(0,0,0,0.04);
+    }
+
+    thead .col-sticky-code,
+    thead .col-sticky-name {
+      z-index: 20 !important;
+      background: var(--bg-soft) !important;
+    }
+
+    tfoot .col-sticky-code,
+    tfoot .col-sticky-name {
+      z-index: 16 !important;
+      background: var(--bg-soft) !important;
+    }
+
+    .th-rest {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+    }
+
+    .th-holiday {
+      background: #ffe4e6 !important;
+      color: #9f1239 !important;
+    }
+
+    .m-cell {
+      min-width: 64px;
+      max-width: 76px;
+      height: 44px;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: background 0.1s;
+    }
+
+    .m-cell.cell-rest { background: #fffbeb; }
+    .m-cell.cell-holiday { background: #fff1f2; }
+
+    .m-cell:hover {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      z-index: 5;
+    }
+
+    .m-cell.selected-cell {
+      outline: 2.5px solid var(--primary) !important;
+      outline-offset: -2px;
+      background: var(--primary-soft) !important;
+      z-index: 6;
+    }
+
+    .cell-tag {
+      display: inline-block;
+      width: 100%;
+      padding: 2px 4px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      line-height: 1.25;
+    }
+
+    .tag-normal  { background: #dcfce7; color: #166534; }
+    .tag-rest    { background: #fde68a; color: #92400e; }
+    .tag-holiday { background: #fecdd3; color: #9f1239; }
+    .tag-leave   { background: #ede9fe; color: #5b21b6; }
+    .tag-unpaid  { background: #e2e8f0; color: #334155; }
+
+    .sum-col {
+      min-width: 52px;
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: #fafdfc;
+    }
+
+    .matrix-table tfoot td {
+      position: sticky;
+      bottom: 0;
+      z-index: 12;
+      background: var(--bg-soft);
+      font-weight: 800;
+      border-top: 2px solid var(--border);
+    }
+
+    /* ==========================================================================
+       6. TAB 2: KẾ HOẠCH NGHỈ (LỊCH THÁNG TƯƠNG TÁC + QUỸ PHÉP)
+       ========================================================================== */
+    .leave-grid-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .leave-grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .cal-7-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(42px, 1fr));
+      gap: 6px;
+    }
+
+    .cal-head-cell {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 4px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .cal-head-cell.wknd {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .cal-day-box {
+      min-height: 74px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      background: var(--bg-surface);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .cal-day-box.is-rest { background: #fffbeb; }
+    .cal-day-box.is-holiday { background: #fff1f2; }
+    .cal-day-box.is-empty {
+      border: 1px dashed var(--border);
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .cal-day-box:hover:not(.is-empty) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .cal-day-box.is-picked {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #ffffff !important;
+    }
+
+    .cal-day-box.is-picked .badge {
+      background: rgba(255,255,255,0.24);
+      color: #ffffff;
+    }
+
+    .cal-day-box.is-preview:not(.is-picked) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .chip-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 38px;
+      padding: 7px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .chip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .chip-item.exempt {
+      background: #d97706;
+    }
+
+    .chip-item button {
+      color: #ffffff;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .quota-bar-bg {
+      height: 10px;
+      background: var(--bg-surface);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 7px 0;
+      border: 1px solid var(--border);
+    }
+
+    .quota-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .saved-plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+
+    .plan-item-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       7. TAB 3: BẢNG NHÂN VIÊN & MODALS & TOAST
+       ========================================================================== */
+    .simple-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .simple-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .simple-table th,
+    .simple-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .simple-table th {
+      background: var(--bg-soft);
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .simple-table tr:hover td { background: var(--bg-soft); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px 20px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      right: calc(16px + env(safe-area-inset-right));
+      left: auto;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background: rgba(31, 46, 40, 0.94);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       8. TỐI ƯU RESPONSIVE & NATIVE UX CHO IPHONE / IPAD (IOS SAFARI)
+       ========================================================================== */
+    @keyframes iosSheetSlideUp {
+      from { transform: translateY(28px); opacity: 0.6; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      input, select, textarea, .control {
+        font-size: 16px !important;
+        min-height: 42px;
+        border-radius: 10px;
+      }
+
+      .btn {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 10px;
+      }
+
+      .btn-sm {
+        min-height: 36px;
+        padding: 6px 10px;
+      }
+
+      .theme-dot {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 8px 10px;
+      }
+
+      .header-bar {
+        padding: 11px 12px;
+        border-radius: 14px;
+        gap: 10px;
+      }
+
+      .brand h1 { font-size: 1.02rem; }
+      .brand p { font-size: 0.74rem; }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .nav-tabs {
+        position: sticky;
+        top: env(safe-area-inset-top);
+        z-index: 40;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 9px 10px;
+        font-size: 0.83rem;
+      }
+
+      .card {
+        padding: 12px;
+        border-radius: 14px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+      }
+
+      .toolbar-group > .control,
+      .toolbar-group > input[type="text"] {
+        flex: 1;
+        min-width: 130px;
+      }
+
+      .col-sticky-code {
+        min-width: 50px;
+        max-width: 50px;
+        font-size: 0.72rem;
+        padding: 4px 3px;
+      }
+
+      .col-sticky-name {
+        left: 50px;
+        min-width: 108px;
+        max-width: 108px;
+        font-size: 0.75rem;
+        padding: 4px 6px;
+      }
+
+      .col-sticky-name div {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .m-cell {
+        min-width: 56px;
+        height: 46px;
+      }
+
+      .matrix-wrapper {
+        max-height: 62dvh;
+      }
+
+      .cal-7-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .cal-head-cell {
+        font-size: 0.7rem;
+        padding: 6px 2px;
+      }
+
+      .cal-day-box {
+        min-height: 58px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-box {
+        max-width: 100%;
+        max-height: 92dvh;
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+        padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
+        animation: iosSheetSlideUp 0.22s ease-out;
+      }
+
+      .modal-box::before {
+        content: "";
+        display: block;
+        width: 38px;
+        height: 4px;
+        border-radius: 99px;
+        background: var(--border);
+        margin: 0 auto 10px;
+      }
+
+      .toast-box {
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ========================================================================
+       1. HEADER SIÊU GỌN (TÊN ỨNG DỤNG, CLOUD LIVE, BẢNG MÀU PASTEL, CÀI ĐẶT)
+       ======================================================================== -->
+  <header class="header-bar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="M9 16l2 2 4-4"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>Chấm Công & Kế Hoạch Nghỉ</h1>
+        <p>Cloud Live Thời Gian Thực • Thứ 7 & CN là Ngày Nghỉ • Tự động phân bổ Giờ Ngày/Đêm</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="cloud-pill" id="cloudStatusPill" onclick="openCloudModal()" title="Bấm để cấu hình Firebase Cloud Live">
+        <span class="cloud-dot"></span>
+        <span id="cloudStatusText">Chưa nối Cloud</span>
+      </button>
+
+      <div class="theme-pills" title="Chuyển bảng màu Pastel">
+        <button class="theme-dot" data-theme-btn="mint" style="background:#52b788;" title="Xanh Bạc Hà"></button>
+        <button class="theme-dot" data-theme-btn="peach" style="background:#f4978e;" title="Hồng Đào"></button>
+        <button class="theme-dot" data-theme-btn="lavender" style="background:#9d8df1;" title="Tím Oải Hương"></button>
+        <button class="theme-dot" data-theme-btn="sky" style="background:#64b5f6;" title="Xanh Trời Nhạt"></button>
+      </div>
+
+      <button class="btn btn-lock" id="btnAuthToggle" onclick="handleAuthToggleClick()">🔒 Chế độ Chỉ Xem (Mở khóa)</button>
+      <button class="btn btn-soft" onclick="openSettingsModal()">⚙️ Cài đặt Ca & Ngày Lễ</button>
+      <button class="btn btn-outline" onclick="exportBackupJSON()">💾 Sao lưu JSON</button>
+      <button class="btn btn-outline" id="btnRestoreJson" onclick="triggerRestoreJson()">📂 Khôi phục JSON</button>
+      <input type="file" id="restoreJsonInput" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. THANH ĐIỀU HƯỚNG TAB (TAB NHÂN VIÊN ẨN KHI CHƯA MỞ KHÓA)
+       ======================================================================== -->
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" data-tab="attendance" onclick="switchTab('attendance')">⏱️ Bảng Chấm Công</button>
+    <button class="tab-btn" data-tab="leave" onclick="switchTab('leave')">🗓️ Kế Hoạch Nghỉ</button>
+    <button class="tab-btn hidden" id="navTabEmployees" data-tab="employees" onclick="switchTab('employees')">👥 Nhân Viên</button>
+  </nav>
+
+  <!-- ========================================================================
+       TAB 1: BẢNG CHẤM CÔNG (MÀN HÌNH LÀM VIỆC CHÍNH)
+       ======================================================================== -->
+  <section id="tab-attendance" class="tab-section">
+    <div class="card">
+      <div class="att-toolbar">
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <button class="btn btn-outline btn-sm" onclick="shiftAttMonth(-1)" title="Tháng trước">◀</button>
+            <strong id="attMonthTitle" style="min-width:128px; text-align:center; font-size:1rem; color:var(--primary-text);">Tháng 12 / 2026</strong>
+            <button class="btn btn-outline btn-sm" onclick="shiftAttMonth(1)" title="Tháng sau">▶</button>
+
+            <select id="attDeptFilter" class="control" onchange="renderMatrix()">
+              <option value="ALL">Tất cả bộ phận</option>
+            </select>
+
+            <input type="text" id="attSearchInput" class="control" style="width:175px;" placeholder="🔍 Tìm mã / tên NV..." oninput="renderMatrix()" />
+
+            <select id="cellDisplayMode" class="control" onchange="renderMatrix()" title="Chế độ hiển thị nội dung trong từng ô">
+              <option value="HOURS">Hiển thị: Giờ Ngày/Đêm</option>
+              <option value="TIME">Hiển thị: Giờ Vào - Ra</option>
+              <option value="CODE">Hiển thị: Ký hiệu (X, P, KL, CĐ)</option>
+            </select>
+          </div>
+
+          <div class="toolbar-group">
+            <button class="btn btn-outline btn-sm" id="btnUndo" onclick="undoLastAction()" disabled title="Hoàn tác thao tác vừa rồi (Ctrl+Z)">
+              ↩️ Hoàn tác (Ctrl+Z)
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="exportAttendanceCSV()">📥 Xuất Excel (.CSV)</button>
+          </div>
+        </div>
+
+        <div class="readonly-banner" id="attReadOnlyBanner">
+          <span>🔒 Chế độ Chỉ Xem — Nhập mật khẩu quản trị để chỉnh sửa dữ liệu chấm công.</span>
+          <button class="btn btn-lock btn-sm" onclick="openUnlockModal()">🔑 Nhập mật khẩu mở khóa</button>
+        </div>
+
+        <div class="quick-apply-bar hidden" id="attQuickApplyBar">
+          <div class="toolbar-group">
+            <strong style="font-size:0.8rem; color:var(--primary-text);">⚡ Áp dụng nhanh:</strong>
+            <select id="quickShiftSelect" class="control" onchange="onQuickShiftChange()">
+              <option value="CUSTOM">-- Tự nhập giờ --</option>
+            </select>
+            <span style="font-size:0.8rem;">Vào:</span>
+            <input type="time" id="quickTimeIn" class="control" value="08:00" />
+            <span style="font-size:0.8rem;">Ra:</span>
+            <input type="time" id="quickTimeOut" class="control" value="17:00" />
+            <span style="font-size:0.8rem;">Nghỉ(p):</span>
+            <input type="number" id="quickBreakMins" class="control" style="width:62px;" value="60" min="0" max="240" step="5" />
+          </div>
+
+          <div class="toolbar-group">
+            <button class="btn btn-soft btn-sm" onclick="applyQuickToSelectedCell()" title="Áp dụng khung giờ này vào ô đang chọn trên bảng">
+              ✔️ Áp dụng cho ô đang chọn
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="fillWeekdaysAllMonth()" title="Điền khung giờ này cho toàn bộ ngày Thường (Thứ 2 - Thứ 6) của nhân viên đang lọc trong tháng">
+              📅 Điền T2-T6 cả tháng
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-row" style="font-size:0.77rem; color:var(--text-muted);">
+          <div class="toolbar-group">
+            <span class="badge bg-normal">Thường (T2-T6)</span>
+            <span class="badge bg-rest">Nghỉ (T7 & CN)</span>
+            <span class="badge bg-holiday">Lễ</span>
+            <span class="badge bg-leave">P: Phép năm / CĐ: Chế độ</span>
+          </div>
+          <span id="attShortcutHint">⌨️ Phím: <strong>↑ ↓ ← →</strong> di chuyển ô • <strong>Enter</strong> xem chi tiết ô</span>
+        </div>
+      </div>
+
+      <div class="matrix-wrapper" id="matrixWrapper"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 2: KẾ HOẠCH NGHỈ (LỊCH THÁNG TƯƠNG TÁC + QUỸ PHÉP NĂM)
+       ======================================================================== -->
+  <section id="tab-leave" class="tab-section hidden">
+    <div class="leave-grid-layout">
+      <div class="card">
+        <div class="toolbar-row" style="margin-bottom:10px;">
+          <div class="toolbar-group">
+            <button class="btn btn-outline btn-sm" onclick="shiftPlanMonth(-1)" title="Tháng trước">◀</button>
+            <strong id="planMonthTitle" style="min-width:128px; text-align:center; font-size:0.98rem; color:var(--primary-text);">Tháng 12 / 2026</strong>
+            <button class="btn btn-outline btn-sm" onclick="shiftPlanMonth(1)" title="Tháng sau">▶</button>
+          </div>
+          <div class="toolbar-group" id="planModeButtons">
+            <button class="btn btn-sm btn-primary" id="btnPickSingle" onclick="setPlanPickMode('single')">Chọn từng ngày</button>
+            <button class="btn btn-sm btn-outline" id="btnPickRange" onclick="setPlanPickMode('range')">Chọn khoảng liên tục</button>
+            <button class="btn btn-sm btn-outline" id="btnClearPicked" onclick="clearPickedDates()">Bỏ chọn</button>
+          </div>
+        </div>
+
+        <div class="readonly-banner" id="leaveReadOnlyBanner" style="margin-bottom:10px;">
+          <span>🔒 Chế độ Chỉ Xem — Không thể đăng ký, đồng bộ hoặc xóa kế hoạch nghỉ khi chưa mở khóa.</span>
+          <button class="btn btn-lock btn-sm" onclick="openUnlockModal()">🔑 Mở khóa</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.76rem; color:var(--text-muted); margin-bottom:10px;">
+          <span><span class="badge" style="background:var(--primary); color:#fff;">12</span> Đang chọn</span>
+          <span><span class="badge bg-rest">Nghỉ</span> T7 & CN (Miễn trừ phép)</span>
+          <span><span class="badge bg-holiday">Lễ</span> Ngày Lễ (Miễn trừ phép)</span>
+          <span><span class="badge bg-leave">P</span> Kế hoạch đã lưu</span>
+        </div>
+
+        <div class="cal-7-grid" id="planCalendarGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:10px;">🌴 Quỹ Phép Năm & Đăng Ký Nghỉ</h3>
+
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="planEmpSelect">Nhân viên lập kế hoạch</label>
+          <select id="planEmpSelect" class="control" onchange="renderLeaveTab()"></select>
+        </div>
+
+        <div id="planQuotaCard" style="background:var(--bg-soft); border:1px solid var(--border); border-radius:var(--radius-md); padding:11px 12px; margin-bottom:12px;"></div>
+
+        <form onsubmit="saveLeavePlan(event)">
+          <div class="form-field" style="margin-bottom:8px;">
+            <label>Danh sách ngày đang chọn (<span id="pickedCountLabel">0</span> ngày)</label>
+            <div class="chip-box" id="pickedDatesChipBox">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Nhấp vào ngày trên lịch bên trái để chọn...</span>
+            </div>
+            <div id="pickedCalcSummary" style="font-size:0.78rem; font-weight:700; color:var(--primary-text); margin-top:4px;"></div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="form-field">
+              <label for="planTypeSelect">Loại nghỉ</label>
+              <select id="planTypeSelect" class="control" onchange="renderPickedChips()">
+                <option value="AL">Phép năm (P - Trừ quỹ phép)</option>
+                <option value="CD">Nghỉ chế độ / Nghỉ bù (CĐ)</option>
+                <option value="KL">Nghỉ không lương (KL)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="planUnitSelect">Thời lượng mỗi ngày</label>
+              <select id="planUnitSelect" class="control" onchange="renderPickedChips()">
+                <option value="1">Cả ngày (1.0 ngày)</option>
+                <option value="0.5">Nửa ngày (0.5 ngày)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="planReasonInput">Ghi chú / Lý do nghỉ</label>
+            <input type="text" id="planReasonInput" class="control" placeholder="VD: Nghỉ phép gia đình, việc riêng..." required />
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnSaveLeavePlan" style="width:100%;">
+            💾 Lưu & Đồng bộ sang Bảng Chấm Công
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:0.98rem; margin-bottom:10px;">📋 Kế Hoạch Nghỉ Đã Lưu</h3>
+      <div class="saved-plans-grid" id="savedPlansContainer"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 3: QUẢN LÝ NHÂN VIÊN
+       ======================================================================== -->
+  <section id="tab-employees" class="tab-section hidden">
+    <div class="card">
+      <div class="toolbar-row" style="margin-bottom:12px;">
+        <h3 style="font-size:1rem;">👥 Danh Sách Nhân Viên</h3>
+        <button class="btn btn-primary" onclick="openEmpModal()">+ Thêm Nhân Viên</button>
+      </div>
+
+      <div class="toolbar-group" style="margin-bottom:12px;">
+        <input type="text" id="empSearchInput" class="control" style="width:250px;" placeholder="🔍 Tìm mã NV, họ tên, chức vụ..." oninput="renderEmployeesTab()" />
+        <select id="empDeptFilter" class="control" onchange="renderEmployeesTab()">
+          <option value="ALL">Tất cả bộ phận</option>
+        </select>
+      </div>
+
+      <div class="simple-table-wrap">
+        <table class="simple-table">
+          <thead>
+            <tr>
+              <th>Mã NV</th>
+              <th>Họ và Tên</th>
+              <th>Bộ phận</th>
+              <th>Chức vụ</th>
+              <th>Ca mặc định</th>
+              <th style="text-align:right;">Quỹ phép</th>
+              <th style="text-align:right;">Đã dùng</th>
+              <th style="text-align:right;">Còn lại</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="empTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================================================
+     MODAL CLOUD LIVE: CẤU HÌNH FIREBASE REALTIME DATABASE
+     ========================================================================== -->
+<div class="modal-backdrop" id="cloudModal">
+  <div class="modal-box" style="max-width:490px;">
+    <div class="modal-head">
+      <h3 style="font-size:1rem;">☁️ Cấu Hình Cloud Live (Firebase)</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('cloudModal')">✕</button>
+    </div>
+
+    <form onsubmit="saveCloudConfigForm(event)">
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+        Dán <strong>Database URL</strong> từ Firebase Realtime Database để dữ liệu tự động đồng bộ trực tiếp giữa iPhone và máy tính.
+      </p>
+
+      <div class="form-field" style="margin-bottom:10px;">
+        <label for="cloudDbUrlInput">Firebase Realtime Database URL *</label>
+        <input type="url" id="cloudDbUrlInput" class="control" placeholder="https://bpvnhd-default-rtdb.asia-southeast1.firebasedatabase.app" />
+      </div>
+
+      <div class="form-field" style="margin-bottom:10px;">
+        <label for="cloudRoomKeyInput">Tên nhánh dữ liệu (Node) *</label>
+        <input type="text" id="cloudRoomKeyInput" class="control" value="bpvn_ltb_dai" required />
+      </div>
+
+      <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:var(--radius-sm); padding:9px 11px; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+        <div><strong>Trạng thái kết nối:</strong> <span id="cloudModalDetailStatus">Chưa cấu hình</span></div>
+        <div style="margin-top:4px;">💡 Khi đẩy file lên GitHub Pages, bạn có thể dán sẵn URL vào biến <code>DEFAULT_FIREBASE_URL</code> ở đầu phần <code>&lt;script&gt;</code> để mọi người mở link là tự vào Cloud Live ngay.</div>
+      </div>
+
+      <div class="modal-foot" style="justify-content:space-between;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="pullCloudNow()">⬇️ Tải từ Cloud</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnPushCloudNow" onclick="pushCloudNow()">⬆️ Đẩy lên Cloud</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('cloudModal')">Đóng</button>
+          <button type="submit" class="btn btn-primary">☁️ Lưu & Kết nối</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 1: SỬA CHI TIẾT Ô CHẤM CÔNG (CÓ XEM TRƯỚC GIỜ NGÀY & GIỜ ĐÊM)
+     ========================================================================== -->
+<div class="modal-backdrop" id="cellEditModal">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="cellModalTitle" style="font-size:1rem;">Chi tiết chấm công</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('cellEditModal')">✕</button>
+    </div>
+
+    <form onsubmit="saveCellModal(event)">
+      <input type="hidden" id="mEmpId" />
+      <input type="hidden" id="mDateStr" />
+
+      <div style="margin-bottom:10px;" id="modalQuickShiftSection">
+        <div style="font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">⚡ Chọn nhanh từ Ca mẫu:</div>
+        <div id="modalShiftQuickBtns" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="form-field">
+          <label for="mDayType">Loại ngày</label>
+          <select id="mDayType" class="control" onchange="updateModalLivePreview()">
+            <option value="NORMAL">Thường (Thứ 2 - Thứ 6)</option>
+            <option value="REST">Nghỉ (Thứ 7 & Chủ Nhật)</option>
+            <option value="HOLIDAY">Lễ (Ngày Lễ / Tết)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="mStatus">Trạng thái</label>
+          <select id="mStatus" class="control" onchange="onModalStatusChange()">
+            <option value="WORK">Đi làm (X)</option>
+            <option value="AL">Phép năm (P)</option>
+            <option value="KL">Nghỉ không lương (KL)</option>
+            <option value="CD">Nghỉ chế độ (CĐ)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid" id="mTimeFieldsRow" style="margin-bottom:10px;">
+        <div class="form-field">
+          <label for="mTimeIn">Giờ Vào</label>
+          <input type="time" id="mTimeIn" class="control" oninput="updateModalLivePreview()" />
+        </div>
+        <div class="form-field">
+          <label for="mTimeOut">Giờ Ra (hỗ trợ qua đêm)</label>
+          <input type="time" id="mTimeOut" class="control" oninput="updateModalLivePreview()" />
+        </div>
+        <div class="form-field">
+          <label for="mBreakMins">Nghỉ giữa ca (phút)</label>
+          <input type="number" id="mBreakMins" class="control" min="0" max="240" step="5" value="60" oninput="updateModalLivePreview()" />
+        </div>
+      </div>
+
+      <div class="form-field hidden" id="mLeaveUnitRow" style="margin-bottom:10px;">
+        <label for="mLeaveUnit">Thời lượng ngày nghỉ</label>
+        <select id="mLeaveUnit" class="control" onchange="updateModalLivePreview()">
+          <option value="1">Cả ngày (1.0 ngày)</option>
+          <option value="0.5">Nửa ngày (0.5 ngày)</option>
+        </select>
+      </div>
+
+      <div id="modalPreviewBox" style="background:var(--bg-soft); border:1px solid var(--border); border-radius:var(--radius-md); padding:10px 12px; margin-bottom:10px;"></div>
+
+      <div class="form-field">
+        <label for="mNote">Ghi chú</label>
+        <input type="text" id="mNote" class="control" placeholder="VD: Tăng ca tối, trực cuối tuần..." />
+      </div>
+
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button type="button" class="btn btn-danger btn-sm" id="btnDeleteCellModal" onclick="clearCellFromModal()">🗑️ Xóa ô này</button>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('cellEditModal')">Đóng</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveCellModal">💾 Lưu chấm công</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 2: THÊM / SỬA NHÂN VIÊN
+     ========================================================================== -->
+<div class="modal-backdrop" id="empModal">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-head">
+      <h3 id="empModalHeading" style="font-size:1rem;">+ Thêm Nhân Viên</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('empModal')">✕</button>
+    </div>
+
+    <form onsubmit="saveEmployeeForm(event)">
+      <input type="hidden" id="fEmpId" />
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="form-field">
+          <label for="fEmpCode">Mã Nhân Viên *</label>
+          <input type="text" id="fEmpCode" class="control" placeholder="NV006" required />
+        </div>
+        <div class="form-field">
+          <label for="fEmpName">Họ và Tên *</label>
+          <input type="text" id="fEmpName" class="control" placeholder="Nguyễn Văn A" required />
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="form-field">
+          <label for="fEmpDept">Bộ phận *</label>
+          <input type="text" id="fEmpDept" class="control" placeholder="Kỹ Thuật / Sản Xuất" required />
+        </div>
+        <div class="form-field">
+          <label for="fEmpRole">Chức vụ</label>
+          <input type="text" id="fEmpRole" class="control" placeholder="Chuyên viên" />
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="form-field">
+          <label for="fEmpShift">Ca mặc định</label>
+          <select id="fEmpShift" class="control"></select>
+        </div>
+        <div class="form-field">
+          <label for="fEmpQuota">Quỹ phép năm (ngày)</label>
+          <input type="number" id="fEmpQuota" class="control" min="0" max="60" step="0.5" value="12" required />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="fEmpStatus">Trạng thái</label>
+        <select id="fEmpStatus" class="control">
+          <option value="ACTIVE">Đang làm</option>
+          <option value="PAUSED">Tạm nghỉ</option>
+        </select>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('empModal')">Hủy</button>
+        <button type="submit" class="btn btn-primary">💾 Lưu nhân viên</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 3: CÀI ĐẶT CA MẪU, KHUNG GIỜ ĐÊM & NGÀY LỄ
+     ========================================================================== -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-box" style="max-width:620px;">
+    <div class="modal-head">
+      <h3 style="font-size:1rem;">⚙️ Cài Đặt Ca Mẫu, Giờ Ban Đêm & Ngày Lễ</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <strong style="font-size:0.86rem; display:block; margin-bottom:6px;">🌙 Khung Giờ Ban Đêm (Tự động tách giờ Ngày / Đêm)</strong>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="setNightStart">Bắt đầu Ban Đêm</label>
+          <input type="time" id="setNightStart" class="control" value="22:00" />
+        </div>
+        <div class="form-field">
+          <label for="setNightEnd">Kết thúc Ban Đêm</label>
+          <input type="time" id="setNightEnd" class="control" value="06:00" />
+        </div>
+        <div class="form-field">
+          <label>Ngày nghỉ hàng tuần</label>
+          <input type="text" class="control" value="Thứ 7 & Chủ Nhật" disabled style="background:var(--bg-soft); font-weight:700;" />
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--border); padding-top:10px; margin-bottom:14px;">
+      <strong style="font-size:0.86rem; display:block; margin-bottom:6px;">🕒 Danh Sách Ca Mẫu (Dùng để chấm nhanh)</strong>
+      <div id="settingsAddShiftRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+        <input type="text" id="newShiftName" class="control" style="flex:1; min-width:130px;" placeholder="Tên ca (VD: Ca Sáng)" />
+        <input type="time" id="newShiftIn" class="control" value="08:00" />
+        <input type="time" id="newShiftOut" class="control" value="17:00" />
+        <input type="number" id="newShiftBreak" class="control" style="width:70px;" value="60" min="0" max="240" title="Nghỉ giữa ca (phút)" />
+        <button type="button" class="btn btn-soft btn-sm" onclick="addShiftTemplate()">+ Thêm Ca</button>
+      </div>
+      <div id="shiftTemplatesList" style="max-height:140px; overflow-y:auto; border:1px solid var(--border); border-radius:var(--radius-sm);"></div>
+    </div>
+
+    <div style="border-top:1px solid var(--border); padding-top:10px;">
+      <strong style="font-size:0.86rem; display:block; margin-bottom:6px;">🎉 Danh Sách Ngày Lễ Trong Năm (Miễn trừ quỹ phép & tính cột Lễ)</strong>
+      <div id="settingsAddHolRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+        <input type="date" id="newHolDate" class="control" />
+        <input type="text" id="newHolName" class="control" style="flex:1; min-width:150px;" placeholder="Tên ngày lễ (VD: Quốc khánh 2/9)" />
+        <button type="button" class="btn btn-soft btn-sm" onclick="addHolidayItem()">+ Thêm Lễ</button>
+      </div>
+      <div id="holidayItemsList" style="max-height:150px; overflow-y:auto; border:1px solid var(--border); border-radius:var(--radius-sm);"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button type="button" class="btn btn-outline" onclick="closeModal('settingsModal')">Đóng</button>
+      <button type="button" class="btn btn-primary" id="btnSaveSettingsModal" onclick="saveSettingsModal()">💾 Lưu cài đặt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 4: NHẬP MẬT KHẨU QUẢN TRỊ (260390)
+     ========================================================================== -->
+<div class="modal-backdrop" id="unlockModal">
+  <div class="modal-box" style="max-width:390px;">
+    <div class="modal-head">
+      <h3 style="font-size:1rem;">🔐 Mở Khóa Chế Độ Quản Trị</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('unlockModal')">✕</button>
+    </div>
+
+    <form onsubmit="submitUnlockPassword(event)">
+      <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:10px;">
+        Nhập mật khẩu quản trị để mở khóa quyền chỉnh sửa dữ liệu và hiển thị Tab quản lý <strong>Nhân Viên</strong>.
+      </p>
+
+      <div class="form-field" style="margin-bottom:8px;">
+        <label for="adminPasswordInput">Mật khẩu quản trị *</label>
+        <input type="password" id="adminPasswordInput" class="control" inputmode="numeric" pattern="[0-9]*" placeholder="Nhập mật khẩu..." autocomplete="off" required />
+      </div>
+
+      <div id="unlockErrorMsg" class="hidden" style="color:#be123c; background:#ffe4e6; padding:6px 10px; border-radius:var(--radius-sm); font-size:0.8rem; font-weight:700; margin-bottom:8px;">
+        ❌ Mật khẩu không chính xác. Vui lòng thử lại!
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('unlockModal')">Hủy</button>
+        <button type="submit" class="btn btn-primary">🔓 Xác nhận mở khóa</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer style="text-align:center; font-size:0.75rem; color:var(--text-muted); margin-top:14px; padding-bottom:6px;">
+  MADE BY MR LEVI'S • Mã NV: V231780 • Phòng ban: LTB - Đai
+</footer>
+<div class="toast-box" id="toastBox"></div>
+
+<script>
+  /* ==========================================================================
+     1. CẤU HÌNH CLOUD LIVE (FIREBASE REALTIME DATABASE) & DỮ LIỆU GỐC
+     ========================================================================== */
+  // Dán link Firebase Realtime Database của bạn vào dòng dưới nếu muốn tự kết nối sẵn trên GitHub Pages:
+  const DEFAULT_FIREBASE_URL = 'https://bpvnhd-default-rtdb.asia-southeast1.firebasedatabase.app';
+  const DEFAULT_CLOUD_ROOM = 'bpvn_ltb_dai';
+
+  const CLOUD_CFG_KEY = 'cham_cong_cloud_cfg_v1';
+  const STORAGE_KEY = 'cham_cong_tinh_gon_v1';
+  const ADMIN_PASSCODE = '260390';
+  const MAX_UNDO_STEPS = 20;
+
+  let cloudConfig = {
+    dbUrl: DEFAULT_FIREBASE_URL,
+    roomKey: DEFAULT_CLOUD_ROOM
+  };
+  let cloudEventSource = null;
+  let lastCloudJsonHash = '';
+  let cloudPushTimer = null;
+
+  const DEFAULT_SHIFTS = [
+    { id: 'sh_hc',  name: 'Hành chính (08:00-17:00)', in: '08:00', out: '17:00', brk: 60 },
+    { id: 'sh_s',   name: 'Ca Sáng (06:00-14:00)',    in: '06:00', out: '14:00', brk: 30 },
+    { id: 'sh_c',   name: 'Ca Chiều (14:00-22:00)',   in: '14:00', out: '22:00', brk: 30 },
+    { id: 'sh_n8',  name: 'Ca Đêm 8h (22:00-06:00)',  in: '22:00', out: '06:00', brk: 30 },
+    { id: 'sh_n12', name: 'Ca Đêm 12h (18:00-06:00)', in: '18:00', out: '06:00', brk: 60 }
+  ];
+
+  const DEFAULT_HOLIDAYS = [
+    { date: '2026-01-01', name: 'Tết Dương Lịch' },
+    { date: '2026-04-30', name: 'Giải phóng miền Nam 30/4' },
+    { date: '2026-05-01', name: 'Quốc tế Lao động 1/5' },
+    { date: '2026-09-02', name: 'Quốc khánh 2/9' },
+    { date: '2026-12-25', name: 'Ngày Lễ Giáng Sinh' }
+  ];
+
+  const STATUS_META = {
+    WORK: { short: 'X',  label: 'Đi làm',           tagCss: 'tag-normal' },
+    AL:   { short: 'P',  label: 'Phép năm',         tagCss: 'tag-leave' },
+    CD:   { short: 'CĐ', label: 'Nghỉ chế độ',      tagCss: 'tag-leave' },
+    KL:   { short: 'KL', label: 'Nghỉ không lương', tagCss: 'tag-unpaid' }
+  };
+
+  let state = {
+    theme: 'mint',
+    nightStart: '22:00',
+    nightEnd: '06:00',
+    shifts: [...DEFAULT_SHIFTS],
+    holidays: [...DEFAULT_HOLIDAYS],
+    employees: [],
+    attendance: {},
+    leavePlans: []
+  };
+
+  let undoStack = [];
+  let isUnlocked = false;
+  let attYear = 2026, attMonth = 11; // Tháng 12/2026
+  let selRow = 0, selDay = 1;
+  let visibleEmps = [];
+
+  let planYear = 2026, planMonth = 11;
+  let planPickMode = 'single';
+  let pickedDates = new Set();
+  let rangeAnchorDate = null;
+  let rangeHoverDate = null;
+
+  /* ==========================================================================
+     2. ĐỒNG BỘ CLOUD LIVE THỜI GIAN THỰC (FIREBASE SSE STREAM + REST PUT)
+     ========================================================================== */
+  function loadCloudConfig() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}');
+      cloudConfig.dbUrl = (saved.dbUrl || DEFAULT_FIREBASE_URL || '').trim().replace(/\/+$/, '');
+      cloudConfig.roomKey = (saved.roomKey || DEFAULT_CLOUD_ROOM || 'cham_cong_live').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+    } catch (e) {
+      cloudConfig.dbUrl = DEFAULT_FIREBASE_URL;
+      cloudConfig.roomKey = DEFAULT_CLOUD_ROOM;
+    }
+  }
+
+  function getCloudEndpointUrl() {
+    if (!cloudConfig.dbUrl) return '';
+    return `${cloudConfig.dbUrl}/${cloudConfig.roomKey}.json`;
+  }
+
+  function setCloudBadge(status, text) {
+    const pill = document.getElementById('cloudStatusPill');
+    const lbl = document.getElementById('cloudStatusText');
+    const detail = document.getElementById('cloudModalDetailStatus');
+    if (pill) pill.className = `cloud-pill ${status}`;
+    if (lbl) lbl.textContent = text;
+    if (detail) detail.textContent = text;
+  }
+
+  let cloudPollInterval = null;
+  let sseHealthyOnce = false;
+
+  function startCloudPollingFallback() {
+    if (cloudPollInterval) return;
+    cloudPollInterval = setInterval(() => {
+      if (getCloudEndpointUrl()) {
+        pullCloudNow(true);
+      }
+    }, 6000);
+  }
+
+  function stopCloudPollingFallback() {
+    if (cloudPollInterval) {
+      clearInterval(cloudPollInterval);
+      cloudPollInterval = null;
+    }
+  }
+
+  function connectCloudLiveStream() {
+    if (cloudEventSource) {
+      cloudEventSource.close();
+      cloudEventSource = null;
+    }
+    stopCloudPollingFallback();
+    sseHealthyOnce = false;
+
+    const endpoint = getCloudEndpointUrl();
+    if (!endpoint) {
+      setCloudBadge('', 'Chưa nối Cloud');
+      return;
+    }
+
+    startCloudPollingFallback();
+    pullCloudNow(true);
+
+    try {
+      cloudEventSource = new EventSource(endpoint);
+
+      cloudEventSource.onopen = () => {
+        sseHealthyOnce = true;
+        setCloudBadge('live', 'Cloud Live • Trực tuyến');
+      };
+
+      cloudEventSource.addEventListener('put', (ev) => {
+        try {
+          sseHealthyOnce = true;
+          const msg = JSON.parse(ev.data);
+          if (msg.path === '/' && msg.data && typeof msg.data === 'object') {
+            applyRemoteCloudState(msg.data);
+          } else if (msg.path === '/' && msg.data === null && isUnlocked) {
+            schedulePushToCloud(true);
+          }
+          setCloudBadge('live', 'Cloud Live • Trực tuyến');
+        } catch (err) {
+          console.error(err);
+        }
+      });
+
+      cloudEventSource.addEventListener('patch', () => {
+        sseHealthyOnce = true;
+        pullCloudNow(true);
+      });
+
+      cloudEventSource.onerror = () => {
+        if (cloudEventSource) {
+          cloudEventSource.close();
+          cloudEventSource = null;
+        }
+        pullCloudNow(true);
+      };
+    } catch (e) {
+      pullCloudNow(true);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && getCloudEndpointUrl()) {
+      pullCloudNow(true);
+      if (!cloudEventSource && !sseHealthyOnce) {
+        connectCloudLiveStream();
+      }
+    }
+  });
+
+  function applyRemoteCloudState(remoteData) {
+    if (!validateLoadedState(remoteData)) return;
+    const incomingJson = JSON.stringify(remoteData);
+    if (incomingJson === lastCloudJsonHash) return;
+
+    lastCloudJsonHash = incomingJson;
+    state = { ...state, ...remoteData };
+    try {
+      localStorage.setItem(STORAGE_KEY, incomingJson);
+    } catch (e) {}
+
+    applyTheme(state.theme || 'mint', true);
+    syncDropdowns();
+    renderMatrix();
+    renderLeaveTab();
+    renderEmployeesTab();
+  }
+
+  async function pullCloudNow(silent = false) {
+    const endpoint = getCloudEndpointUrl();
+    if (!endpoint) {
+      if (!silent) toast('⚠️ Bạn chưa nhập Firebase Database URL!');
+      return;
+    }
+    if (!silent) setCloudBadge('syncing', 'Đang đồng bộ Cloud...');
+    try {
+      const res = await fetch(endpoint, { cache: 'no-store' });
+      if (res.status === 401 || res.status === 403) {
+        setCloudBadge('error', 'Lỗi Rules (401/403)');
+        if (!silent) toast('❌ Firebase từ chối truy cập (401/403). Hãy kiểm tra tab Rules trên Firebase!');
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data && typeof data === 'object') {
+        applyRemoteCloudState(data);
+        setCloudBadge('live', 'Cloud Live • Trực tuyến');
+        if (!silent) toast('⬇️ Đã đồng bộ dữ liệu mới nhất từ Cloud!');
+      } else {
+        setCloudBadge('live', 'Cloud Live • Sẵn sàng');
+        if (!silent) toast('ℹ️ Nhánh Cloud đang trống. Mở khóa rồi bấm "Đẩy lên Cloud" để khởi tạo.');
+      }
+    } catch (err) {
+      setCloudBadge('error', 'Kiểm tra mạng / Rules');
+      if (!silent) toast('❌ Không kết nối được Firebase. Kiểm tra mạng hoặc Rules!');
+    }
+  }
+
+  function schedulePushToCloud(immediate = false) {
+    const endpoint = getCloudEndpointUrl();
+    if (!endpoint) return;
+    clearTimeout(cloudPushTimer);
+    cloudPushTimer = setTimeout(() => {
+      pushCloudNow(true);
+    }, immediate ? 50 : 350);
+  }
+
+  async function pushCloudNow(silent = false) {
+    const endpoint = getCloudEndpointUrl();
+    if (!endpoint) {
+      if (!silent) toast('⚠️ Bạn chưa nhập Firebase Database URL!');
+      return;
+    }
+    if (!isUnlocked && !silent) {
+      ensureUnlocked('đẩy dữ liệu lên Cloud');
+      return;
+    }
+
+    setCloudBadge('syncing', 'Đang lưu lên Cloud...');
+    try {
+      const syncPayload = { ...state, leaveSchedules: state.leavePlans };
+      const payloadJson = JSON.stringify(syncPayload);
+      lastCloudJsonHash = payloadJson;
+      const res = await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: payloadJson
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setCloudBadge('live', 'Cloud Live • Đã lưu');
+      if (!silent) toast('☁️ Đã đẩy toàn bộ dữ liệu lên Cloud Live!');
+    } catch (err) {
+      setCloudBadge('error', 'Lỗi ghi Cloud (Kiểm tra Rules)');
+      if (!silent) toast('❌ Lỗi ghi lên Cloud! Hãy kiểm tra tab Rules trên Firebase.');
+    }
+  }
+
+  function openCloudModal() {
+    document.getElementById('cloudDbUrlInput').value = cloudConfig.dbUrl || '';
+    document.getElementById('cloudRoomKeyInput').value = cloudConfig.roomKey || 'bpvn_ltb_dai';
+    document.getElementById('btnPushCloudNow').disabled = !isUnlocked;
+    document.getElementById('cloudModal').classList.add('open');
+  }
+
+  function saveCloudConfigForm(e) {
+    e.preventDefault();
+    const rawUrl = document.getElementById('cloudDbUrlInput').value.trim().replace(/\/+$/, '');
+    const rawRoom = document.getElementById('cloudRoomKeyInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '_') || 'bpvn_ltb_dai';
+
+    if (rawUrl && !rawUrl.startsWith('https://')) {
+      toast('⚠️ Database URL phải bắt đầu bằng https://');
+      return;
+    }
+
+    cloudConfig.dbUrl = rawUrl;
+    cloudConfig.roomKey = rawRoom;
+    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+    closeModal('cloudModal');
+
+    if (cloudConfig.dbUrl) {
+      connectCloudLiveStream();
+      toast('☁️ Đã bật kết nối Cloud Live!');
+    } else {
+      if (cloudEventSource) cloudEventSource.close();
+      setCloudBadge('', 'Chưa nối Cloud');
+      toast('ℹ️ Đã tắt kết nối Cloud Live');
+    }
+  }
+
+  /* ==========================================================================
+     3. LƯU TRỮ AN TOÀN, SCHEMA VALIDATION & HOÀN TÁC (CTRL+Z)
+     ========================================================================== */
+  function persistState(skipCloudSync = false) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      toast('⚠️ Không thể lưu vào bộ nhớ trình duyệt!');
+    }
+    if (!skipCloudSync && isUnlocked) {
+      schedulePushToCloud();
+    }
+  }
+
+  function validateLoadedState(rawObj) {
+    if (!rawObj || typeof rawObj !== 'object') return false;
+    // Firebase Realtime Database tự động chuyển mảng thành object (0: {...}, 1: {...}) nếu có khoảng trống hoặc key không liên tục
+    if (rawObj.employees && !Array.isArray(rawObj.employees) && typeof rawObj.employees === 'object') {
+      rawObj.employees = Object.values(rawObj.employees).filter(Boolean);
+    }
+    if (!Array.isArray(rawObj.employees)) return false;
+
+    if (!rawObj.attendance || typeof rawObj.attendance !== 'object') rawObj.attendance = {};
+
+    if (rawObj.shifts && !Array.isArray(rawObj.shifts) && typeof rawObj.shifts === 'object') {
+      rawObj.shifts = Object.values(rawObj.shifts).filter(Boolean);
+    }
+    if (!Array.isArray(rawObj.shifts) || rawObj.shifts.length === 0) rawObj.shifts = [...DEFAULT_SHIFTS];
+
+    if (rawObj.holidays && !Array.isArray(rawObj.holidays) && typeof rawObj.holidays === 'object') {
+      rawObj.holidays = Object.values(rawObj.holidays).filter(Boolean);
+    }
+    if (!Array.isArray(rawObj.holidays)) rawObj.holidays = [...DEFAULT_HOLIDAYS];
+
+    if (rawObj.leaveSchedules && !rawObj.leavePlans) {
+      rawObj.leavePlans = rawObj.leaveSchedules;
+    }
+    if (rawObj.leavePlans && !Array.isArray(rawObj.leavePlans) && typeof rawObj.leavePlans === 'object') {
+      rawObj.leavePlans = Object.values(rawObj.leavePlans).filter(Boolean);
+    }
+    if (!Array.isArray(rawObj.leavePlans)) rawObj.leavePlans = [];
+
+    if (!rawObj.nightStart) rawObj.nightStart = '22:00';
+    if (!rawObj.nightEnd) rawObj.nightEnd = '06:00';
+    return true;
+  }
+
+  function loadInitialState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (validateLoadedState(parsed)) {
+          state = { ...state, ...parsed };
+          return;
+        }
+      }
+    } catch (e) { /* Fallback to sample */ }
+    initSampleData();
+  }
+
+  function pushUndoSnapshot() {
+    const snap = JSON.stringify({
+      attendance: state.attendance,
+      leavePlans: state.leavePlans
+    });
+    undoStack.push(snap);
+    if (undoStack.length > MAX_UNDO_STEPS) undoStack.shift();
+    updateUndoButton();
+  }
+
+  function undoLastAction() {
+    if (!ensureUnlocked('hoàn tác thao tác')) return;
+    if (undoStack.length === 0) return;
+    const prev = JSON.parse(undoStack.pop());
+    state.attendance = prev.attendance || {};
+    state.leavePlans = prev.leavePlans || [];
+    persistState();
+    updateUndoButton();
+    renderMatrix();
+    renderLeaveTab();
+    toast('↩️ Đã hoàn tác thao tác trước đó');
+  }
+
+  function updateUndoButton() {
+    const btn = document.getElementById('btnUndo');
+    const canUndo = isUnlocked && undoStack.length > 0;
+    btn.disabled = !canUndo;
+    btn.classList.toggle('hidden', !isUnlocked);
+  }
+
+  /* ==========================================================================
+     4. LOGIC NGÀY THÁNG & TÍNH GIỜ BAN NGÀY / BAN ĐÊM
+     ========================================================================== */
+  function toIsoDate(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function fromIsoDate(str) {
+    const [y, m, d] = str.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function toVnDate(str) {
+    if (!str) return '';
+    const [y, m, d] = str.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  function getDowLabel(d) {
+    return ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()];
+  }
+
+  function getDefaultDayType(dateStr) {
+    if (state.holidays.some(h => h.date === dateStr)) return 'HOLIDAY';
+    const dow = fromIsoDate(dateStr).getDay();
+    return (dow === 6 || dow === 0) ? 'REST' : 'NORMAL';
+  }
+
+  function hhmmToMinutes(str) {
+    if (!str || !str.includes(':')) return null;
+    const [h, m] = str.split(':').map(Number);
+    return h * 60 + m;
+  }
+
+  function calcDayAndNightHours(timeIn, timeOut, breakMins = 0) {
+    const startM = hhmmToMinutes(timeIn);
+    let endM = hhmmToMinutes(timeOut);
+    if (startM === null || endM === null) return { dayH: 0, nightH: 0 };
+
+    if (endM <= startM) endM += 1440;
+    const totalMins = endM - startM;
+    if (totalMins <= 0) return { dayH: 0, nightH: 0 };
+
+    const nStart = hhmmToMinutes(state.nightStart) ?? 1320;
+    const nEnd = hhmmToMinutes(state.nightEnd) ?? 360;
+
+    let nightMins = 0;
+    for (let m = startM; m < endM; m++) {
+      const mod = m % 1440;
+      const isNight = (nStart > nEnd) ? (mod >= nStart || mod < nEnd) : (mod >= nStart && mod < nEnd);
+      if (isNight) nightMins++;
+    }
+
+    let dayMins = totalMins - nightMins;
+    const brk = Math.max(0, Number(breakMins) || 0);
+    if (brk > 0) {
+      if (dayMins >= nightMins) {
+        const dSub = Math.min(dayMins, brk);
+        dayMins -= dSub;
+        nightMins = Math.max(0, nightMins - (brk - dSub));
+      } else {
+        const nSub = Math.min(nightMins, brk);
+        nightMins -= nSub;
+        dayMins = Math.max(0, dayMins - (brk - nSub));
+      }
+    }
+
+    return {
+      dayH: Math.round((dayMins / 60) * 100) / 100,
+      nightH: Math.round((nightMins / 60) * 100) / 100
+    };
+  }
+
+  function evaluateRecordMetrics(rec) {
+    const out = { nDay: 0, nNight: 0, rDay: 0, rNight: 0, hDay: 0, hNight: 0, alUsed: 0, isWork: false };
+    if (!rec) return out;
+
+    if (rec.status === 'AL') {
+      out.alUsed = Number(rec.leaveUnit || 1);
+      return out;
+    }
+
+    if (rec.status !== 'WORK') return out;
+
+    out.isWork = true;
+    const { dayH, nightH } = calcDayAndNightHours(rec.timeIn, rec.timeOut, rec.breakMins);
+    if (rec.dayType === 'HOLIDAY') {
+      out.hDay = dayH; out.hNight = nightH;
+    } else if (rec.dayType === 'REST') {
+      out.rDay = dayH; out.rNight = nightH;
+    } else {
+      out.nDay = dayH; out.nNight = nightH;
+    }
+    return out;
+  }
+
+  function getEmployeeAnnualLeaveUsage(empId, year) {
+    const emp = state.employees.find(e => e.id === empId);
+    const quota = emp ? Number(emp.quota || 12) : 12;
+    let used = 0;
+
+    Object.entries(state.attendance).forEach(([key, rec]) => {
+      const [eId, dStr] = key.split('|');
+      if (eId === empId && dStr.startsWith(`${year}-`) && rec.status === 'AL') {
+        if (getDefaultDayType(dStr) === 'NORMAL') {
+          used += Number(rec.leaveUnit || 1);
+        }
+      }
+    });
+
+    return { quota, used, remaining: quota - used };
+  }
+
+  /* ==========================================================================
+     5. GIAO DIỆN: THEME, KHÓA/MỞ KHÓA QUẢN TRỊ, CHUYỂN TAB & TOAST
+     ========================================================================== */
+  function applyTheme(t, skipSave = false) {
+    state.theme = t;
+    const themeBgMap = {
+      mint: '#f3f9f6',
+      peach: '#fdf6f2',
+      lavender: '#f6f4fc',
+      sky: '#f1f7fc'
+    };
+    if (t === 'mint') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    const metaTheme = document.getElementById('iosThemeColor');
+    if (metaTheme) metaTheme.setAttribute('content', themeBgMap[t] || '#f3f9f6');
+    document.querySelectorAll('.theme-dot').forEach(dot => {
+      dot.classList.toggle('active', dot.dataset.themeBtn === t);
+    });
+    if (!skipSave) persistState(true);
+  }
+
+  function ensureUnlocked(actionDesc = 'thực hiện thao tác này') {
+    if (isUnlocked) return true;
+    toast(`🔒 Đang ở chế độ Chỉ Xem. Vui lòng nhập mật khẩu để ${actionDesc}!`);
+    return false;
+  }
+
+  function handleAuthToggleClick() {
+    if (isUnlocked) {
+      lockAdminMode();
+    } else {
+      openUnlockModal();
+    }
+  }
+
+  function openUnlockModal() {
+    const inp = document.getElementById('adminPasswordInput');
+    const err = document.getElementById('unlockErrorMsg');
+    inp.value = '';
+    err.classList.add('hidden');
+    document.getElementById('unlockModal').classList.add('open');
+    setTimeout(() => inp.focus(), 40);
+  }
+
+  function submitUnlockPassword(e) {
+    e.preventDefault();
+    const val = document.getElementById('adminPasswordInput').value.trim();
+    if (val === ADMIN_PASSCODE) {
+      isUnlocked = true;
+      closeModal('unlockModal');
+      applyAuthUIState();
+      toast('🔓 Đã mở khóa chế độ Quản Trị!');
+    } else {
+      document.getElementById('unlockErrorMsg').classList.remove('hidden');
+      const inp = document.getElementById('adminPasswordInput');
+      inp.select();
+      inp.focus();
+    }
+  }
+
+  function lockAdminMode() {
+    isUnlocked = false;
+    pickedDates.clear();
+    rangeAnchorDate = null;
+    rangeHoverDate = null;
+    applyAuthUIState();
+    const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
+    if (activeTab === 'employees') {
+      switchTab('attendance');
+    } else {
+      renderMatrix();
+      renderLeaveTab();
+    }
+    toast('🔒 Đã khóa lại — Chuyển về chế độ Chỉ Xem');
+  }
+
+  function applyAuthUIState() {
+    const btnAuth = document.getElementById('btnAuthToggle');
+    if (isUnlocked) {
+      btnAuth.className = 'btn btn-unlocked';
+      btnAuth.textContent = '🔓 Quản Trị (Khóa lại)';
+    } else {
+      btnAuth.className = 'btn btn-lock';
+      btnAuth.textContent = '🔒 Chế độ Chỉ Xem (Mở khóa)';
+    }
+
+    document.getElementById('navTabEmployees').classList.toggle('hidden', !isUnlocked);
+    document.getElementById('btnRestoreJson').disabled = !isUnlocked;
+
+    document.getElementById('attReadOnlyBanner').classList.toggle('hidden', isUnlocked);
+    document.getElementById('attQuickApplyBar').classList.toggle('hidden', !isUnlocked);
+    document.getElementById('attShortcutHint').innerHTML = isUnlocked
+      ? `⌨️ Phím: <strong>↑ ↓ ← →</strong> di chuyển ô • <strong>Enter</strong> sửa chi tiết • <strong>Ctrl+Q</strong> xóa ô • <strong>Ctrl+Z</strong> hoàn tác`
+      : `⌨️ Phím: <strong>↑ ↓ ← →</strong> di chuyển ô • <strong>Enter</strong> xem chi tiết ô (Chỉ Xem)`;
+    updateUndoButton();
+
+    document.getElementById('leaveReadOnlyBanner').classList.toggle('hidden', isUnlocked);
+    document.getElementById('planModeButtons').classList.toggle('hidden', !isUnlocked);
+    document.getElementById('planTypeSelect').disabled = !isUnlocked;
+    document.getElementById('planUnitSelect').disabled = !isUnlocked;
+    document.getElementById('planReasonInput').disabled = !isUnlocked;
+    document.getElementById('btnSaveLeavePlan').disabled = !isUnlocked;
+    document.getElementById('btnSaveLeavePlan').textContent = isUnlocked
+      ? '💾 Lưu & Đồng bộ sang Bảng Chấm Công'
+      : '🔒 Chỉ Xem (Mở khóa để lưu kế hoạch)';
+  }
+
+  function triggerRestoreJson() {
+    if (!ensureUnlocked('khôi phục dữ liệu JSON')) return;
+    document.getElementById('restoreJsonInput').click();
+  }
+
+  document.querySelectorAll('.theme-dot').forEach(dot => {
+    dot.addEventListener('click', () => applyTheme(dot.dataset.themeBtn));
+  });
+
+  function switchTab(tabName) {
+    if (tabName === 'employees' && !isUnlocked) {
+      ensureUnlocked('truy cập Tab Nhân Viên');
+      return;
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('hidden', s.id !== `tab-${tabName}`));
+    syncDropdowns();
+    if (tabName === 'attendance') renderMatrix();
+    if (tabName === 'leave') renderLeaveTab();
+    if (tabName === 'employees') renderEmployeesTab();
+  }
+
+  function syncDropdowns() {
+    const qShift = document.getElementById('quickShiftSelect');
+    const prevQ = qShift.value;
+    qShift.innerHTML = `<option value="CUSTOM">-- Tự nhập giờ --</option>` +
+      state.shifts.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    if (state.shifts.some(s => s.id === prevQ)) qShift.value = prevQ;
+
+    const depts = [...new Set(state.employees.map(e => e.dept).filter(Boolean))];
+    ['attDeptFilter', 'empDeptFilter'].forEach(id => {
+      const el = document.getElementById(id);
+      const prev = el.value;
+      el.innerHTML = `<option value="ALL">Tất cả bộ phận</option>` +
+        depts.map(d => `<option value="${d}">${d}</option>`).join('');
+      if (prev === 'ALL' || depts.includes(prev)) el.value = prev;
+    });
+
+    const planEmp = document.getElementById('planEmpSelect');
+    const prevPE = planEmp.value;
+    planEmp.innerHTML = state.employees.map(e => `<option value="${e.id}">${e.code} - ${e.name} (${e.dept})</option>`).join('');
+    if (state.employees.some(e => e.id === prevPE)) planEmp.value = prevPE;
+  }
+
+  function toast(msg) {
+    const box = document.getElementById('toastBox');
+    const el = document.createElement('div');
+    el.className = 'toast-msg';
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s';
+      setTimeout(() => el.remove(), 250);
+    }, 2800);
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  /* ==========================================================================
+     6. TAB 1: MA TRẬN LỊCH THÁNG TỔNG HỢP & THANH ÁP DỤNG NHANH
+     ========================================================================== */
+  function shiftAttMonth(delta) {
+    attMonth += delta;
+    if (attMonth < 0) { attMonth = 11; attYear--; }
+    if (attMonth > 11) { attMonth = 0; attYear++; }
+    selDay = 1;
+    renderMatrix();
+  }
+
+  function onQuickShiftChange() {
+    const id = document.getElementById('quickShiftSelect').value;
+    const sh = state.shifts.find(s => s.id === id);
+    if (sh) {
+      document.getElementById('quickTimeIn').value = sh.in;
+      document.getElementById('quickTimeOut').value = sh.out;
+      document.getElementById('quickBreakMins').value = sh.brk;
+    }
+  }
+
+  function applyQuickToSelectedCell() {
+    if (!ensureUnlocked('chấm công nhanh')) return;
+    const emp = visibleEmps[selRow];
+    if (!emp) {
+      toast('⚠️ Chưa có ô nhân viên nào được chọn!');
+      return;
+    }
+    const mStr = String(attMonth + 1).padStart(2, '0');
+    const dateStr = `${attYear}-${mStr}-${String(selDay).padStart(2, '0')}`;
+    const tIn = document.getElementById('quickTimeIn').value;
+    const tOut = document.getElementById('quickTimeOut').value;
+    const brk = parseInt(document.getElementById('quickBreakMins').value, 10) || 0;
+
+    if (!tIn || !tOut) {
+      toast('⚠️ Vui lòng nhập đầy đủ Giờ Vào và Giờ Ra!');
+      return;
+    }
+
+    pushUndoSnapshot();
+    const key = `${emp.id}|${dateStr}`;
+    const existing = state.attendance[key];
+    state.attendance[key] = {
+      dayType: existing ? existing.dayType : getDefaultDayType(dateStr),
+      status: 'WORK',
+      timeIn: tIn,
+      timeOut: tOut,
+      breakMins: brk,
+      leaveUnit: 1,
+      note: existing?.note || ''
+    };
+    persistState();
+    renderMatrix();
+    toast(`✔️ Đã chấm ${emp.name} ngày ${toVnDate(dateStr)} (${tIn}-${tOut})`);
+  }
+
+  function fillWeekdaysAllMonth() {
+    if (!ensureUnlocked('điền công hàng loạt')) return;
+    const tIn = document.getElementById('quickTimeIn').value;
+    const tOut = document.getElementById('quickTimeOut').value;
+    const brk = parseInt(document.getElementById('quickBreakMins').value, 10) || 0;
+    if (!tIn || !tOut) {
+      toast('⚠️ Vui lòng nhập đầy đủ Giờ Vào và Giờ Ra!');
+      return;
+    }
+
+    const targets = visibleEmps.filter(e => e.status === 'ACTIVE');
+    if (targets.length === 0) {
+      toast('⚠️ Không có nhân viên đang làm việc trong danh sách!');
+      return;
+    }
+
+    pushUndoSnapshot();
+    const daysInMonth = new Date(attYear, attMonth + 1, 0).getDate();
+    const mStr = String(attMonth + 1).padStart(2, '0');
+    let filledCount = 0;
+
+    targets.forEach(emp => {
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${attYear}-${mStr}-${String(d).padStart(2, '0')}`;
+        const key = `${emp.id}|${dateStr}`;
+        if (state.attendance[key]) continue;
+        if (getDefaultDayType(dateStr) !== 'NORMAL') continue;
+
+        state.attendance[key] = {
+          dayType: 'NORMAL',
+          status: 'WORK',
+          timeIn: tIn,
+          timeOut: tOut,
+          breakMins: brk,
+          leaveUnit: 1,
+          note: ''
+        };
+        filledCount++;
+      }
+    });
+
+    persistState();
+    renderMatrix();
+    toast(`📅 Đã điền tự động ${filledCount} ô ngày Thường (T2-T6) cho ${targets.length} nhân viên!`);
+  }
+
+  function renderMatrix() {
+    const mStr = String(attMonth + 1).padStart(2, '0');
+    document.getElementById('attMonthTitle').textContent = `Tháng ${mStr} / ${attYear}`;
+
+    const deptVal = document.getElementById('attDeptFilter').value || 'ALL';
+    const qVal = (document.getElementById('attSearchInput').value || '').toLowerCase().trim();
+    const displayMode = document.getElementById('cellDisplayMode').value;
+
+    visibleEmps = state.employees.filter(e => {
+      if (deptVal !== 'ALL' && e.dept !== deptVal) return false;
+      if (qVal && !(`${e.code} ${e.name} ${e.dept}`.toLowerCase().includes(qVal))) return false;
+      return true;
+    });
+
+    const wrapper = document.getElementById('matrixWrapper');
+    if (visibleEmps.length === 0) {
+      wrapper.innerHTML = `<div style="padding:20px; color:var(--text-muted);">Không có nhân viên nào phù hợp với bộ lọc hiện tại.</div>`;
+      return;
+    }
+
+    const daysInMonth = new Date(attYear, attMonth + 1, 0).getDate();
+    if (selRow >= visibleEmps.length) selRow = 0;
+    if (selDay > daysInMonth) selDay = daysInMonth;
+
+    const daysMeta = [];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${attYear}-${mStr}-${String(d).padStart(2, '0')}`;
+      const dow = getDowLabel(fromIsoDate(dateStr));
+      const defType = getDefaultDayType(dateStr);
+      daysMeta.push({ d, dateStr, dow, defType });
+    }
+
+    let theadHtml = `
+      <tr>
+        <th rowspan="2" class="col-sticky-code">Mã NV</th>
+        <th rowspan="2" class="col-sticky-name" style="text-align:left;">Họ & Tên</th>
+    `;
+
+    daysMeta.forEach(dm => {
+      const thCls = dm.defType === 'HOLIDAY' ? 'th-holiday' : (dm.defType === 'REST' ? 'th-rest' : '');
+      const subTag = dm.defType === 'HOLIDAY' ? '•Lễ' : (dm.defType === 'REST' ? '•Nghỉ' : '');
+      theadHtml += `
+        <th rowspan="2" class="${thCls}" title="${toVnDate(dm.dateStr)}">
+          <div>${String(dm.d).padStart(2, '0')}</div>
+          <div style="font-size:0.69rem; opacity:0.9;">${dm.dow}${subTag}</div>
+        </th>
+      `;
+    });
+
+    theadHtml += `
+        <th colspan="2" class="bg-normal">Thường (h)</th>
+        <th colspan="2" class="bg-rest">Nghỉ T7/CN (h)</th>
+        <th colspan="2" class="bg-holiday">Lễ (h)</th>
+        <th rowspan="2">Tổng Giờ</th>
+        <th rowspan="2">Phép (Dùng/Còn)</th>
+      </tr>
+      <tr>
+        <th class="bg-normal">Ngày</th>
+        <th class="bg-normal">Đêm</th>
+        <th class="bg-rest">Ngày</th>
+        <th class="bg-rest">Đêm</th>
+        <th class="bg-holiday">Ngày</th>
+        <th class="bg-holiday">Đêm</th>
+      </tr>
+    `;
+
+    const colWorkCount = Array(daysInMonth + 1).fill(0);
+    const colHoursSum = Array(daysInMonth + 1).fill(0);
+    let totND = 0, totNN = 0, totRD = 0, totRN = 0, totHD = 0, totHN = 0, totAllH = 0;
+
+    let tbodyHtml = '';
+    visibleEmps.forEach((emp, rIdx) => {
+      let rND = 0, rNN = 0, rRD = 0, rRN = 0, rHD = 0, rHN = 0;
+      let cellsHtml = '';
+
+      daysMeta.forEach(dm => {
+        const key = `${emp.id}|${dm.dateStr}`;
+        const rec = state.attendance[key];
+        const effType = rec ? rec.dayType : dm.defType;
+        const bgCls = effType === 'HOLIDAY' ? 'cell-holiday' : (effType === 'REST' ? 'cell-rest' : '');
+        const isSel = (rIdx === selRow && dm.d === selDay);
+
+        let inner = '';
+        if (rec) {
+          const m = evaluateRecordMetrics(rec);
+          rND += m.nDay; rNN += m.nNight;
+          rRD += m.rDay; rRN += m.rNight;
+          rHD += m.hDay; rHN += m.hNight;
+
+          if (m.isWork) {
+            colWorkCount[dm.d] += 1;
+            const dH = m.nDay + m.rDay + m.hDay;
+            const nH = m.nNight + m.rNight + m.hNight;
+            const sumCellH = dH + nH;
+            colHoursSum[dm.d] += sumCellH;
+
+            const tagCls = effType === 'HOLIDAY' ? 'tag-holiday' : (effType === 'REST' ? 'tag-rest' : 'tag-normal');
+            if (displayMode === 'TIME') {
+              inner = `<span class="cell-tag ${tagCls}">${rec.timeIn}-${rec.timeOut}</span>`;
+            } else if (displayMode === 'CODE') {
+              inner = `<span class="cell-tag ${tagCls}">X (${sumCellH}h)</span>`;
+            } else {
+              const txt = nH > 0 ? `${dH}N/${nH}Đ` : `${dH}h`;
+              inner = `<span class="cell-tag ${tagCls}">${txt}</span>`;
+            }
+          } else {
+            const st = STATUS_META[rec.status] || STATUS_META.AL;
+            const unitSuffix = rec.leaveUnit === 0.5 ? '½' : '';
+            inner = `<span class="cell-tag ${st.tagCss}">${st.short}${unitSuffix}</span>`;
+          }
+        }
+
+        cellsHtml += `
+          <td class="m-cell ${bgCls} ${isSel ? 'selected-cell' : ''}"
+              data-r="${rIdx}" data-d="${dm.d}"
+              onclick="onMatrixCellClick(${rIdx}, ${dm.d}, '${emp.id}', '${dm.dateStr}')"
+              title="${emp.name} • ${toVnDate(dm.dateStr)}">
+            ${inner}
+          </td>
+        `;
+      });
+
+      const rowTotH = rND + rNN + rRD + rRN + rHD + rHN;
+      totND += rND; totNN += rNN;
+      totRD += rRD; totRN += rRN;
+      totHD += rHD; totHN += rHN;
+      totAllH += rowTotH;
+
+      const alStats = getEmployeeAnnualLeaveUsage(emp.id, attYear);
+
+      tbodyHtml += `
+        <tr>
+          <td class="col-sticky-code">${emp.code}</td>
+          <td class="col-sticky-name">
+            <div style="font-weight:800;">${emp.name}</div>
+            <div style="font-size:0.7rem; color:var(--text-muted);">${emp.dept}</div>
+          </td>
+          ${cellsHtml}
+          <td class="sum-col">${rND.toFixed(1)}</td>
+          <td class="sum-col">${rNN.toFixed(1)}</td>
+          <td class="sum-col" style="color:#b45309;">${rRD.toFixed(1)}</td>
+          <td class="sum-col" style="color:#b45309;">${rRN.toFixed(1)}</td>
+          <td class="sum-col" style="color:#be123c;">${rHD.toFixed(1)}</td>
+          <td class="sum-col" style="color:#be123c;">${rHN.toFixed(1)}</td>
+          <td class="sum-col" style="color:var(--primary-text);">${rowTotH.toFixed(1)}h</td>
+          <td class="sum-col" style="text-align:center;">
+            <span style="color:${alStats.remaining < 0 ? '#be123c' : 'var(--primary-text)'};">${alStats.used}/${alStats.remaining}</span>
+          </td>
+        </tr>
+      `;
+    });
+
+    let footCells = '';
+    for (let d = 1; d <= daysInMonth; d++) {
+      footCells += `
+        <td style="text-align:center; font-size:0.72rem;" title="Đi làm: ${colWorkCount[d]} người • Tổng giờ: ${colHoursSum[d].toFixed(1)}h">
+          <div>${colWorkCount[d] > 0 ? colWorkCount[d] + 'nv' : '-'}</div>
+          <div style="color:var(--primary-text);">${colHoursSum[d] > 0 ? colHoursSum[d].toFixed(0) + 'h' : ''}</div>
+        </td>
+      `;
+    }
+
+    wrapper.innerHTML = `
+      <table class="matrix-table">
+        <thead>${theadHtml}</thead>
+        <tbody>${tbodyHtml}</tbody>
+        <tfoot>
+          <tr>
+            <td class="col-sticky-code">TỔNG</td>
+            <td class="col-sticky-name">${visibleEmps.length} nhân sự</td>
+            ${footCells}
+            <td class="sum-col">${totND.toFixed(1)}</td>
+            <td class="sum-col">${totNN.toFixed(1)}</td>
+            <td class="sum-col">${totRD.toFixed(1)}</td>
+            <td class="sum-col">${totRN.toFixed(1)}</td>
+            <td class="sum-col">${totHD.toFixed(1)}</td>
+            <td class="sum-col">${totHN.toFixed(1)}</td>
+            <td class="sum-col">${totAllH.toFixed(1)}h</td>
+            <td class="sum-col" style="text-align:center;">Dùng/Còn</td>
+          </tr>
+        </tfoot>
+      </table>
+    `;
+  }
+
+  function onMatrixCellClick(rIdx, dNum, empId, dateStr) {
+    selRow = rIdx;
+    selDay = dNum;
+    syncSelectedCellHighlight();
+    openCellEditModal(empId, dateStr);
+  }
+
+  function syncSelectedCellHighlight() {
+    document.querySelectorAll('#matrixWrapper .m-cell').forEach(td => {
+      const match = (Number(td.dataset.r) === selRow && Number(td.dataset.d) === selDay);
+      td.classList.toggle('selected-cell', match);
+      if (match) td.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      return;
+    }
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      if (!['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        undoLastAction();
+      }
+      return;
+    }
+
+    if (document.querySelector('.modal-backdrop.open')) return;
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+    const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
+    if (activeTab !== 'attendance' || visibleEmps.length === 0) return;
+
+    const daysInMonth = new Date(attYear, attMonth + 1, 0).getDate();
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      selDay = Math.min(daysInMonth, selDay + 1);
+      syncSelectedCellHighlight();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      selDay = Math.max(1, selDay - 1);
+      syncSelectedCellHighlight();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selRow = Math.min(visibleEmps.length - 1, selRow + 1);
+      syncSelectedCellHighlight();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selRow = Math.max(0, selRow - 1);
+      syncSelectedCellHighlight();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const emp = visibleEmps[selRow];
+      const dateStr = `${attYear}-${String(attMonth + 1).padStart(2, '0')}-${String(selDay).padStart(2, '0')}`;
+      if (emp) openCellEditModal(emp.id, dateStr);
+    } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'q') || e.key === 'Delete' || e.key === 'Backspace') {
+      e.preventDefault();
+      if (!ensureUnlocked('xóa dữ liệu ô chấm công')) return;
+      const emp = visibleEmps[selRow];
+      const dateStr = `${attYear}-${String(attMonth + 1).padStart(2, '0')}-${String(selDay).padStart(2, '0')}`;
+      const key = emp ? `${emp.id}|${dateStr}` : '';
+      if (key && state.attendance[key]) {
+        pushUndoSnapshot();
+        delete state.attendance[key];
+        persistState();
+        renderMatrix();
+        toast(`🗑️ Đã xóa nhanh ô ${emp.name} ngày ${toVnDate(dateStr)}`);
+      }
+    }
+  });
+
+  /* ==========================================================================
+     7. CỬA SỔ SỬA / XEM CHI TIẾT Ô CHẤM CÔNG
+     ========================================================================== */
+  function openCellEditModal(empId, dateStr) {
+    const emp = state.employees.find(e => e.id === empId);
+    if (!emp) return;
+
+    document.getElementById('mEmpId').value = empId;
+    document.getElementById('mDateStr').value = dateStr;
+    const dow = getDowLabel(fromIsoDate(dateStr));
+    const modePrefix = isUnlocked ? '⏱️' : '🔒 [Chỉ Xem]';
+    document.getElementById('cellModalTitle').textContent = `${modePrefix} ${emp.code} - ${emp.name} • ${dow}, ${toVnDate(dateStr)}`;
+
+    document.getElementById('modalQuickShiftSection').classList.toggle('hidden', !isUnlocked);
+    document.getElementById('btnDeleteCellModal').classList.toggle('hidden', !isUnlocked);
+    document.getElementById('btnSaveCellModal').classList.toggle('hidden', !isUnlocked);
+
+    ['mDayType', 'mStatus', 'mTimeIn', 'mTimeOut', 'mBreakMins', 'mLeaveUnit', 'mNote'].forEach(fId => {
+      document.getElementById(fId).disabled = !isUnlocked;
+    });
+
+    document.getElementById('modalShiftQuickBtns').innerHTML = state.shifts.map(s => `
+      <button type="button" class="btn btn-outline btn-sm" onclick="applyModalShift('${s.in}','${s.out}',${s.brk})">
+        ${s.name}
+      </button>
+    `).join('');
+
+    const rec = state.attendance[`${empId}|${dateStr}`];
+    const defaultShift = state.shifts.find(s => s.id === emp.shiftId) || state.shifts[0] || DEFAULT_SHIFTS[0];
+
+    if (rec) {
+      document.getElementById('mDayType').value = rec.dayType;
+      document.getElementById('mStatus').value = rec.status;
+      document.getElementById('mTimeIn').value = rec.timeIn || defaultShift.in;
+      document.getElementById('mTimeOut').value = rec.timeOut || defaultShift.out;
+      document.getElementById('mBreakMins').value = rec.breakMins ?? defaultShift.brk;
+      document.getElementById('mLeaveUnit').value = String(rec.leaveUnit || 1);
+      document.getElementById('mNote').value = rec.note || '';
+    } else {
+      document.getElementById('mDayType').value = getDefaultDayType(dateStr);
+      document.getElementById('mStatus').value = 'WORK';
+      document.getElementById('mTimeIn').value = defaultShift.in;
+      document.getElementById('mTimeOut').value = defaultShift.out;
+      document.getElementById('mBreakMins').value = defaultShift.brk;
+      document.getElementById('mLeaveUnit').value = '1';
+      document.getElementById('mNote').value = '';
+    }
+
+    onModalStatusChange();
+    document.getElementById('cellEditModal').classList.add('open');
+  }
+
+  function applyModalShift(tIn, tOut, brk) {
+    document.getElementById('mStatus').value = 'WORK';
+    document.getElementById('mTimeIn').value = tIn;
+    document.getElementById('mTimeOut').value = tOut;
+    document.getElementById('mBreakMins').value = brk;
+    onModalStatusChange();
+  }
+
+  function onModalStatusChange() {
+    const st = document.getElementById('mStatus').value;
+    const isWork = (st === 'WORK');
+    document.getElementById('mTimeFieldsRow').classList.toggle('hidden', !isWork);
+    document.getElementById('mLeaveUnitRow').classList.toggle('hidden', isWork);
+    updateModalLivePreview();
+  }
+
+  function updateModalLivePreview() {
+    const dayType = document.getElementById('mDayType').value;
+    const status = document.getElementById('mStatus').value;
+    const timeIn = document.getElementById('mTimeIn').value;
+    const timeOut = document.getElementById('mTimeOut').value;
+    const breakMins = document.getElementById('mBreakMins').value;
+    const leaveUnit = parseFloat(document.getElementById('mLeaveUnit').value) || 1;
+    const box = document.getElementById('modalPreviewBox');
+
+    const dayLabel = dayType === 'HOLIDAY' ? 'Lễ' : (dayType === 'REST' ? 'Nghỉ T7/CN' : 'Thường');
+
+    if (status === 'WORK') {
+      const { dayH, nightH } = calcDayAndNightHours(timeIn, timeOut, breakMins);
+      box.innerHTML = `
+        <div style="font-size:0.81rem; font-weight:800; color:var(--primary-text); margin-bottom:4px;">
+          📊 Xem trước phân bổ giờ (${dayLabel}):
+        </div>
+        <div style="display:flex; gap:16px; font-size:0.86rem;">
+          <span>☀️ Ban Ngày: <strong>${dayH}h</strong></span>
+          <span>🌙 Ban Đêm (${state.nightStart}-${state.nightEnd}): <strong>${nightH}h</strong></span>
+          <span>⏱️ Tổng: <strong>${(dayH + nightH).toFixed(2)}h</strong></span>
+        </div>
+      `;
+    } else {
+      const stMeta = STATUS_META[status] || STATUS_META.AL;
+      box.innerHTML = `
+        <div style="font-size:0.83rem; font-weight:700; color:var(--primary-text);">
+          📌 Trạng thái: <strong>${stMeta.label} (${stMeta.short})</strong> • Thời lượng: <strong>${leaveUnit} ngày</strong>
+        </div>
+      `;
+    }
+  }
+
+  function saveCellModal(e) {
+    e.preventDefault();
+    if (!ensureUnlocked('lưu chấm công')) return;
+    const empId = document.getElementById('mEmpId').value;
+    const dateStr = document.getElementById('mDateStr').value;
+    const dayType = document.getElementById('mDayType').value;
+    const status = document.getElementById('mStatus').value;
+    const timeIn = document.getElementById('mTimeIn').value;
+    const timeOut = document.getElementById('mTimeOut').value;
+    const breakMins = parseInt(document.getElementById('mBreakMins').value, 10) || 0;
+    const leaveUnit = parseFloat(document.getElementById('mLeaveUnit').value) || 1;
+    const note = document.getElementById('mNote').value.trim();
+
+    pushUndoSnapshot();
+    state.attendance[`${empId}|${dateStr}`] = {
+      dayType,
+      status,
+      timeIn: status === 'WORK' ? timeIn : '',
+      timeOut: status === 'WORK' ? timeOut : '',
+      breakMins: status === 'WORK' ? breakMins : 0,
+      leaveUnit: status === 'WORK' ? 1 : leaveUnit,
+      note
+    };
+
+    persistState();
+    closeModal('cellEditModal');
+    renderMatrix();
+    toast(`💾 Đã lưu chấm công ngày ${toVnDate(dateStr)}`);
+  }
+
+  function clearCellFromModal() {
+    if (!ensureUnlocked('xóa ô chấm công')) return;
+    const empId = document.getElementById('mEmpId').value;
+    const dateStr = document.getElementById('mDateStr').value;
+    pushUndoSnapshot();
+    delete state.attendance[`${empId}|${dateStr}`];
+    persistState();
+    closeModal('cellEditModal');
+    renderMatrix();
+    toast(`🗑️ Đã xóa chấm công ngày ${toVnDate(dateStr)}`);
+  }
+
+  /* ==========================================================================
+     8. TAB 2: KẾ HOẠCH NGHỈ (LỊCH THÁNG TƯƠNG TÁC + MIỄN TRỪ T7, CN, LỄ)
+     ========================================================================== */
+  function shiftPlanMonth(delta) {
+    planMonth += delta;
+    if (planMonth < 0) { planMonth = 11; planYear--; }
+    if (planMonth > 11) { planMonth = 0; planYear++; }
+    renderLeaveTab();
+  }
+
+  function setPlanPickMode(mode) {
+    planPickMode = mode;
+    rangeAnchorDate = null;
+    rangeHoverDate = null;
+    document.getElementById('btnPickSingle').className = mode === 'single' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+    document.getElementById('btnPickRange').className = mode === 'range' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+    renderPlanCalendar();
+  }
+
+  function clearPickedDates() {
+    pickedDates.clear();
+    rangeAnchorDate = null;
+    rangeHoverDate = null;
+    renderLeaveTab();
+  }
+
+  function renderLeaveTab() {
+    const mStr = String(planMonth + 1).padStart(2, '0');
+    document.getElementById('planMonthTitle').textContent = `Tháng ${mStr} / ${planYear}`;
+
+    const empSelect = document.getElementById('planEmpSelect');
+    if (!empSelect.value && state.employees.length > 0) empSelect.value = state.employees[0].id;
+
+    renderPickedChips();
+    renderPlanCalendar();
+    renderSavedPlansList();
+  }
+
+  function renderPickedChips() {
+    const empId = document.getElementById('planEmpSelect').value;
+    const chipBox = document.getElementById('pickedDatesChipBox');
+    const summaryEl = document.getElementById('pickedCalcSummary');
+    const sorted = Array.from(pickedDates).sort();
+    document.getElementById('pickedCountLabel').textContent = sorted.length;
+
+    let normalDays = 0;
+    let exemptDays = 0;
+
+    if (sorted.length === 0) {
+      chipBox.innerHTML = `<span style="font-size:0.8rem; color:var(--text-muted);">Nhấp vào ngày trên lịch bên trái để chọn...</span>`;
+      summaryEl.textContent = '';
+    } else {
+      chipBox.innerHTML = sorted.map(dStr => {
+        const dt = getDefaultDayType(dStr);
+        const isExempt = (dt !== 'NORMAL');
+        if (isExempt) exemptDays++; else normalDays++;
+        const suffix = dt === 'HOLIDAY' ? ' (Lễ)' : (dt === 'REST' ? ' (T7/CN)' : '');
+
+        return `
+          <span class="chip-item ${isExempt ? 'exempt' : ''}">
+            ${toVnDate(dStr)}${suffix}
+            <button type="button" onclick="removePickedDate('${dStr}')">×</button>
+          </span>
+        `;
+      }).join('');
+
+      const unit = parseFloat(document.getElementById('planUnitSelect').value) || 1;
+      const actualLeave = normalDays * unit;
+      summaryEl.textContent = `👉 Chọn ${sorted.length} ngày • Miễn trừ ${exemptDays} ngày (T7/CN/Lễ) • Thực tính nghỉ: ${actualLeave} ngày`;
+    }
+
+    const usage = getEmployeeAnnualLeaveUsage(empId, planYear);
+    const leaveType = document.getElementById('planTypeSelect').value;
+    const unit = parseFloat(document.getElementById('planUnitSelect').value) || 1;
+    const pendingAl = (leaveType === 'AL') ? (normalDays * unit) : 0;
+    const afterRemaining = usage.remaining - pendingAl;
+    const pct = Math.min(100, Math.round(((usage.used + pendingAl) / Math.max(1, usage.quota)) * 100));
+
+    document.getElementById('planQuotaCard').innerHTML = `
+      <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:800;">
+        <span>Quỹ phép ${planYear}: ${usage.quota} ngày</span>
+        <span style="color:${afterRemaining < 0 ? '#be123c' : 'var(--primary-text)'};">Còn lại: ${afterRemaining} ngày</span>
+      </div>
+      <div class="quota-bar-bg"><div class="quota-bar-fill" style="width:${pct}%;"></div></div>
+      <div style="font-size:0.76rem; color:var(--text-muted);">
+        Đã dùng trên bảng công: <strong>${usage.used}</strong> ngày • Đang chọn: <strong>${pendingAl}</strong> ngày
+      </div>
+    `;
+  }
+
+  function removePickedDate(dStr) {
+    pickedDates.delete(dStr);
+    renderPickedChips();
+    renderPlanCalendar();
+  }
+
+  function renderPlanCalendar() {
+    const grid = document.getElementById('planCalendarGrid');
+    grid.innerHTML = '';
+
+    ['T2', 'T3', 'T4', 'T5', 'T6', 'T7 (Nghỉ)', 'CN (Nghỉ)'].forEach((w, idx) => {
+      const h = document.createElement('div');
+      h.className = 'cal-head-cell' + (idx >= 5 ? ' wknd' : '');
+      h.textContent = w;
+      grid.appendChild(h);
+    });
+
+    const empId = document.getElementById('planEmpSelect').value;
+    const firstDay = new Date(planYear, planMonth, 1);
+    const daysInMonth = new Date(planYear, planMonth + 1, 0).getDate();
+    const offset = (firstDay.getDay() + 6) % 7;
+
+    const savedByDate = {};
+    state.leavePlans.filter(p => p.empId === empId).forEach(p => {
+      p.dates.forEach(d => { savedByDate[d] = p; });
+    });
+
+    for (let i = 0; i < offset; i++) {
+      const blank = document.createElement('div');
+      blank.className = 'cal-day-box is-empty';
+      grid.appendChild(blank);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${planYear}-${String(planMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const defType = getDefaultDayType(dateStr);
+      const isPicked = pickedDates.has(dateStr);
+      const savedPlan = savedByDate[dateStr];
+
+      let isPreview = false;
+      if (planPickMode === 'range' && rangeAnchorDate && rangeHoverDate) {
+        const minD = rangeAnchorDate < rangeHoverDate ? rangeAnchorDate : rangeHoverDate;
+        const maxD = rangeAnchorDate > rangeHoverDate ? rangeAnchorDate : rangeHoverDate;
+        if (dateStr >= minD && dateStr <= maxD) isPreview = true;
+      }
+
+      const box = document.createElement('div');
+      box.className = 'cal-day-box' +
+        (defType === 'REST' ? ' is-rest' : '') +
+        (defType === 'HOLIDAY' ? ' is-holiday' : '') +
+        (isPicked ? ' is-picked' : '') +
+        (isPreview ? ' is-preview' : '');
+
+      box.addEventListener('click', () => handlePlanDayClick(dateStr));
+      box.addEventListener('mouseenter', () => {
+        if (isUnlocked && planPickMode === 'range' && rangeAnchorDate) {
+          rangeHoverDate = dateStr;
+          updateRangePreviewHighlight();
+        }
+      });
+
+      let tags = '';
+      if (defType === 'HOLIDAY') tags += `<span class="badge bg-holiday">Lễ</span>`;
+      else if (defType === 'REST') tags += `<span class="badge bg-rest">Nghỉ</span>`;
+      if (savedPlan) {
+        const st = STATUS_META[savedPlan.leaveType] || STATUS_META.AL;
+        tags += `<span class="badge bg-leave">${st.short}</span>`;
+      }
+
+      box.innerHTML = `
+        <strong style="font-size:0.88rem;">${d}</strong>
+        <div style="display:flex; flex-direction:column; gap:2px;">${tags}</div>
+      `;
+      grid.appendChild(box);
+    }
+  }
+
+  function updateRangePreviewHighlight() {
+    if (!rangeAnchorDate || !rangeHoverDate) return;
+    const minD = rangeAnchorDate < rangeHoverDate ? rangeAnchorDate : rangeHoverDate;
+    const maxD = rangeAnchorDate > rangeHoverDate ? rangeAnchorDate : rangeHoverDate;
+    const boxes = document.querySelectorAll('#planCalendarGrid .cal-day-box:not(.is-empty)');
+    boxes.forEach((box, idx) => {
+      const dateStr = `${planYear}-${String(planMonth + 1).padStart(2, '0')}-${String(idx + 1).padStart(2, '0')}`;
+      box.classList.toggle('is-preview', dateStr >= minD && dateStr <= maxD);
+    });
+  }
+
+  function handlePlanDayClick(dateStr) {
+    if (!ensureUnlocked('chọn ngày lập kế hoạch nghỉ')) return;
+    if (planPickMode === 'single') {
+      if (pickedDates.has(dateStr)) pickedDates.delete(dateStr);
+      else pickedDates.add(dateStr);
+      renderPickedChips();
+      renderPlanCalendar();
+    } else {
+      if (!rangeAnchorDate) {
+        rangeAnchorDate = dateStr;
+        rangeHoverDate = dateStr;
+        pickedDates.add(dateStr);
+        renderPickedChips();
+        renderPlanCalendar();
+        toast('👉 Nhấp chọn ngày kết thúc khoảng nghỉ');
+      } else {
+        const minD = rangeAnchorDate < dateStr ? rangeAnchorDate : dateStr;
+        const maxD = rangeAnchorDate > dateStr ? rangeAnchorDate : dateStr;
+        const cur = fromIsoDate(minD);
+        const end = fromIsoDate(maxD);
+        while (cur <= end) {
+          pickedDates.add(toIsoDate(cur));
+          cur.setDate(cur.getDate() + 1);
+        }
+        rangeAnchorDate = null;
+        rangeHoverDate = null;
+        renderPickedChips();
+        renderPlanCalendar();
+      }
+    }
+  }
+
+  function saveLeavePlan(e) {
+    e.preventDefault();
+    if (!ensureUnlocked('lưu kế hoạch nghỉ')) return;
+    const empId = document.getElementById('planEmpSelect').value;
+    const allDates = Array.from(pickedDates).sort();
+    if (!empId || allDates.length === 0) {
+      toast('⚠️ Vui lòng chọn ít nhất 1 ngày trên lịch!');
+      return;
+    }
+
+    const leaveType = document.getElementById('planTypeSelect').value;
+    const unit = parseFloat(document.getElementById('planUnitSelect').value) || 1;
+    const reason = document.getElementById('planReasonInput').value.trim();
+
+    const workingDates = allDates.filter(d => getDefaultDayType(d) === 'NORMAL');
+    const actualDays = workingDates.length * unit;
+
+    pushUndoSnapshot();
+    const plan = {
+      id: 'lp_' + Date.now(),
+      empId,
+      dates: allDates,
+      workingDates,
+      actualDays,
+      leaveType,
+      unit,
+      reason
+    };
+
+    state.leavePlans.push(plan);
+    applyPlanToAttendance(plan);
+
+    pickedDates.clear();
+    document.getElementById('planReasonInput').value = '';
+    persistState();
+    renderLeaveTab();
+    toast(`✅ Đã lưu kế hoạch (${actualDays} ngày thực tính) & đồng bộ Bảng Chấm Công!`);
+  }
+
+  function applyPlanToAttendance(plan) {
+    const targets = plan.workingDates || plan.dates.filter(d => getDefaultDayType(d) === 'NORMAL');
+    targets.forEach(dateStr => {
+      state.attendance[`${plan.empId}|${dateStr}`] = {
+        dayType: 'NORMAL',
+        status: plan.leaveType,
+        timeIn: '',
+        timeOut: '',
+        breakMins: 0,
+        leaveUnit: plan.unit || 1,
+        note: `Kế hoạch nghỉ: ${plan.reason}`
+      };
+    });
+  }
+
+  function deleteLeavePlan(planId) {
+    if (!ensureUnlocked('xóa kế hoạch nghỉ')) return;
+    pushUndoSnapshot();
+    state.leavePlans = state.leavePlans.filter(p => p.id !== planId);
+    persistState();
+    renderLeaveTab();
+    toast('🗑️ Đã xóa kế hoạch nghỉ');
+  }
+
+  function resyncSinglePlan(planId) {
+    if (!ensureUnlocked('đồng bộ kế hoạch nghỉ')) return;
+    const plan = state.leavePlans.find(x => x.id === planId);
+    if (!plan) return;
+    pushUndoSnapshot();
+    applyPlanToAttendance(plan);
+    persistState();
+    toast('🔄 Đã đồng bộ lại vào Bảng Chấm Công');
+  }
+
+  function renderSavedPlansList() {
+    const container = document.getElementById('savedPlansContainer');
+    if (state.leavePlans.length === 0) {
+      container.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Chưa có kế hoạch nghỉ nào được lưu.</p>`;
+      return;
+    }
+
+    const sorted = [...state.leavePlans].sort((a, b) => (b.dates[0] || '').localeCompare(a.dates[0] || ''));
+    container.innerHTML = sorted.map(p => {
+      const emp = state.employees.find(e => e.id === p.empId);
+      const stMeta = STATUS_META[p.leaveType] || STATUS_META.AL;
+      const firstD = p.dates[0];
+      const lastD = p.dates[p.dates.length - 1];
+      const actualDays = p.actualDays ?? ((p.dates.filter(d => getDefaultDayType(d) === 'NORMAL').length) * (p.unit || 1));
+
+      const actionFooter = isUnlocked
+        ? `<div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:8px;">
+            <button class="btn btn-soft btn-sm" onclick="resyncSinglePlan('${p.id}')">🔄 Đồng bộ lại</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteLeavePlan('${p.id}')">Xóa</button>
+          </div>`
+        : `<div style="border-top:1px solid var(--border); padding-top:6px; font-size:0.74rem; color:var(--text-muted);">🔒 Chế độ Chỉ Xem</div>`;
+
+      return `
+        <div class="plan-item-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="badge bg-leave">${stMeta.label} (${p.unit === 0.5 ? '0.5d' : '1.0d'})</span>
+              <span style="font-size:0.76rem; font-weight:700; color:var(--primary-text);">Thực tính: ${actualDays} ngày</span>
+            </div>
+            <div style="font-weight:800; font-size:0.9rem;">${emp ? `${emp.code} - ${emp.name}` : 'Nhân viên'}</div>
+            <div style="font-size:0.8rem; color:var(--primary-text); font-weight:700; margin-top:2px;">
+              ${firstD === lastD ? toVnDate(firstD) : `${toVnDate(firstD)} → ${toVnDate(lastD)}`}
+            </div>
+            <div style="font-size:0.79rem; color:var(--text-muted); margin-top:3px;">${p.reason}</div>
+          </div>
+          ${actionFooter}
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     9. TAB 3: QUẢN LÝ NHÂN VIÊN
+     ========================================================================== */
+  function renderEmployeesTab() {
+    const q = (document.getElementById('empSearchInput').value || '').toLowerCase().trim();
+    const dept = document.getElementById('empDeptFilter').value || 'ALL';
+    const tbody = document.getElementById('empTableBody');
+
+    const list = state.employees.filter(e => {
+      if (dept !== 'ALL' && e.dept !== dept) return false;
+      if (q && !(`${e.code} ${e.name} ${e.dept} ${e.role}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    tbody.innerHTML = list.map(emp => {
+      const sh = state.shifts.find(s => s.id === emp.shiftId);
+      const usage = getEmployeeAnnualLeaveUsage(emp.id, attYear);
+      const stBadge = emp.status === 'ACTIVE'
+        ? `<span class="badge bg-work">Đang làm</span>`
+        : `<span class="badge" style="background:#f1f5f9; color:#475569;">Tạm nghỉ</span>`;
+
+      return `
+        <tr>
+          <td><strong>${emp.code}</strong></td>
+          <td><strong>${emp.name}</strong></td>
+          <td>${emp.dept}</td>
+          <td>${emp.role || '-'}</td>
+          <td>${sh ? sh.name : 'HC (08:00-17:00)'}</td>
+          <td style="text-align:right;">${usage.quota}</td>
+          <td style="text-align:right;">${usage.used}</td>
+          <td style="text-align:right; font-weight:700; color:${usage.remaining < 0 ? '#be123c' : 'var(--primary-text)'};">${usage.remaining}</td>
+          <td>${stBadge}</td>
+          <td>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" onclick="jumpToLeaveForEmp('${emp.id}')">🌴 Lập nghỉ</button>
+              <button class="btn btn-outline btn-sm" onclick="openEmpModal('${emp.id}')">Sửa</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteEmployee('${emp.id}')">Xóa</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function jumpToLeaveForEmp(empId) {
+    switchTab('leave');
+    document.getElementById('planEmpSelect').value = empId;
+    pickedDates.clear();
+    renderLeaveTab();
+  }
+
+  function openEmpModal(empId = '') {
+    if (!ensureUnlocked('thêm hoặc sửa nhân viên')) return;
+    const shSel = document.getElementById('fEmpShift');
+    shSel.innerHTML = state.shifts.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+
+    if (empId) {
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) return;
+      document.getElementById('empModalHeading').textContent = `✏️ Sửa Nhân Viên: ${emp.code}`;
+      document.getElementById('fEmpId').value = emp.id;
+      document.getElementById('fEmpCode').value = emp.code;
+      document.getElementById('fEmpName').value = emp.name;
+      document.getElementById('fEmpDept').value = emp.dept;
+      document.getElementById('fEmpRole').value = emp.role || '';
+      document.getElementById('fEmpShift').value = emp.shiftId || (state.shifts[0]?.id || '');
+      document.getElementById('fEmpQuota').value = emp.quota ?? 12;
+      document.getElementById('fEmpStatus').value = emp.status || 'ACTIVE';
+    } else {
+      document.getElementById('empModalHeading').textContent = '+ Thêm Nhân Viên Mới';
+      document.getElementById('fEmpId').value = '';
+      document.getElementById('fEmpCode').value = `NV00${state.employees.length + 1}`;
+      document.getElementById('fEmpName').value = '';
+      document.getElementById('fEmpDept').value = '';
+      document.getElementById('fEmpRole').value = 'Nhân viên';
+      document.getElementById('fEmpQuota').value = 12;
+      document.getElementById('fEmpStatus').value = 'ACTIVE';
+    }
+    document.getElementById('empModal').classList.add('open');
+  }
+
+  function saveEmployeeForm(e) {
+    e.preventDefault();
+    if (!ensureUnlocked('lưu thông tin nhân viên')) return;
+    const id = document.getElementById('fEmpId').value;
+    const payload = {
+      code: document.getElementById('fEmpCode').value.trim(),
+      name: document.getElementById('fEmpName').value.trim(),
+      dept: document.getElementById('fEmpDept').value.trim(),
+      role: document.getElementById('fEmpRole').value.trim(),
+      shiftId: document.getElementById('fEmpShift').value,
+      quota: parseFloat(document.getElementById('fEmpQuota').value) || 12,
+      status: document.getElementById('fEmpStatus').value
+    };
+
+    if (id) {
+      const idx = state.employees.findIndex(x => x.id === id);
+      if (idx !== -1) state.employees[idx] = { ...state.employees[idx], ...payload };
+      toast('✅ Đã cập nhật thông tin nhân viên');
+    } else {
+      state.employees.push({ id: 'emp_' + Date.now(), ...payload });
+      toast('🎉 Đã thêm nhân viên mới');
+    }
+
+    persistState();
+    closeModal('empModal');
+    syncDropdowns();
+    renderEmployeesTab();
+  }
+
+  function deleteEmployee(empId) {
+    if (!ensureUnlocked('xóa nhân viên')) return;
+    state.employees = state.employees.filter(e => e.id !== empId);
+    persistState();
+    syncDropdowns();
+    renderEmployeesTab();
+    toast('🗑️ Đã xóa nhân viên');
+  }
+
+  /* ==========================================================================
+     10. CỬA SỔ CÀI ĐẶT CA MẪU, GIỜ BAN ĐÊM & NGÀY LỄ
+     ========================================================================== */
+  function openSettingsModal() {
+    document.getElementById('setNightStart').value = state.nightStart;
+    document.getElementById('setNightEnd').value = state.nightEnd;
+
+    document.getElementById('setNightStart').disabled = !isUnlocked;
+    document.getElementById('setNightEnd').disabled = !isUnlocked;
+    document.getElementById('settingsAddShiftRow').classList.toggle('hidden', !isUnlocked);
+    document.getElementById('settingsAddHolRow').classList.toggle('hidden', !isUnlocked);
+    document.getElementById('btnSaveSettingsModal').classList.toggle('hidden', !isUnlocked);
+
+    renderSettingsLists();
+    document.getElementById('settingsModal').classList.add('open');
+  }
+
+  function renderSettingsLists() {
+    document.getElementById('shiftTemplatesList').innerHTML = state.shifts.map(s => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 9px; border-bottom:1px solid var(--border); font-size:0.82rem;">
+        <span><strong>${s.name}</strong> (${s.in} - ${s.out}, nghỉ ${s.brk}p)</span>
+        ${isUnlocked ? `<button type="button" class="btn btn-danger btn-sm" onclick="removeShiftTemplate('${s.id}')">Xóa</button>` : ''}
+      </div>
+    `).join('');
+
+    const sortedHols = [...state.holidays].sort((a, b) => a.date.localeCompare(b.date));
+    document.getElementById('holidayItemsList').innerHTML = sortedHols.map(h => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 9px; border-bottom:1px solid var(--border); font-size:0.82rem;">
+        <span><strong>${toVnDate(h.date)}</strong> — ${h.name}</span>
+        ${isUnlocked ? `<button type="button" class="btn btn-danger btn-sm" onclick="removeHolidayItem('${h.date}')">Xóa</button>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function addShiftTemplate() {
+    if (!ensureUnlocked('thêm ca mẫu')) return;
+    const name = document.getElementById('newShiftName').value.trim();
+    const sIn = document.getElementById('newShiftIn').value;
+    const sOut = document.getElementById('newShiftOut').value;
+    const brk = parseInt(document.getElementById('newShiftBreak').value, 10) || 0;
+    if (!name || !sIn || !sOut) {
+      toast('⚠️ Vui lòng nhập đầy đủ tên ca và giờ vào/ra!');
+      return;
+    }
+    state.shifts.push({ id: 'sh_' + Date.now(), name: `${name} (${sIn}-${sOut})`, in: sIn, out: sOut, brk });
+    document.getElementById('newShiftName').value = '';
+    renderSettingsLists();
+  }
+
+  function removeShiftTemplate(id) {
+    if (!ensureUnlocked('xóa ca mẫu')) return;
+    if (state.shifts.length <= 1) {
+      toast('⚠️ Cần giữ lại ít nhất 1 ca mẫu!');
+      return;
+    }
+    state.shifts = state.shifts.filter(s => s.id !== id);
+    renderSettingsLists();
+  }
+
+  function addHolidayItem() {
+    if (!ensureUnlocked('thêm ngày lễ')) return;
+    const dateVal = document.getElementById('newHolDate').value;
+    const nameVal = document.getElementById('newHolName').value.trim();
+    if (!dateVal || !nameVal) {
+      toast('⚠️ Vui lòng chọn ngày và nhập tên ngày lễ!');
+      return;
+    }
+    state.holidays = state.holidays.filter(h => h.date !== dateVal);
+    state.holidays.push({ date: dateVal, name: nameVal });
+    document.getElementById('newHolName').value = '';
+    renderSettingsLists();
+  }
+
+  function removeHolidayItem(dateStr) {
+    if (!ensureUnlocked('xóa ngày lễ')) return;
+    state.holidays = state.holidays.filter(h => h.date !== dateStr);
+    renderSettingsLists();
+  }
+
+  function saveSettingsModal() {
+    if (!ensureUnlocked('lưu cài đặt')) return;
+    state.nightStart = document.getElementById('setNightStart').value || '22:00';
+    state.nightEnd = document.getElementById('setNightEnd').value || '06:00';
+    persistState();
+    closeModal('settingsModal');
+    syncDropdowns();
+    renderMatrix();
+    renderLeaveTab();
+    toast('✅ Đã lưu cài đặt Ca mẫu, Giờ Đêm & Ngày Lễ');
+  }
+
+  /* ==========================================================================
+     11. XUẤT EXCEL (.CSV UTF-8 BOM) & SAO LƯU / KHÔI PHỤC JSON
+     ========================================================================== */
+  function exportAttendanceCSV() {
+    const mStr = String(attMonth + 1).padStart(2, '0');
+    const daysInMonth = new Date(attYear, attMonth + 1, 0).getDate();
+
+    const header = ['Mã NV', 'Họ & Tên', 'Bộ Phận'];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${attYear}-${mStr}-${String(d).padStart(2, '0')}`;
+      header.push(`${String(d).padStart(2, '0')}/${mStr} (${getDowLabel(fromIsoDate(dateStr))})`);
+    }
+    header.push(
+      'Thường - Ngày (h)', 'Thường - Đêm (h)',
+      'Nghỉ T7/CN - Ngày (h)', 'Nghỉ T7/CN - Đêm (h)',
+      'Lễ - Ngày (h)', 'Lễ - Đêm (h)',
+      'Tổng Giờ', 'Phép Đã Dùng', 'Phép Còn Lại'
+    );
+
+    const rows = [header];
+    visibleEmps.forEach(emp => {
+      let rND = 0, rNN = 0, rRD = 0, rRN = 0, rHD = 0, rHN = 0;
+      const line = [emp.code, `"${emp.name}"`, `"${emp.dept}"`];
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${attYear}-${mStr}-${String(d).padStart(2, '0')}`;
+        const rec = state.attendance[`${emp.id}|${dateStr}`];
+        if (!rec) {
+          line.push('');
+        } else {
+          const m = evaluateRecordMetrics(rec);
+          rND += m.nDay; rNN += m.nNight;
+          rRD += m.rDay; rRN += m.rNight;
+          rHD += m.hDay; rHN += m.hNight;
+
+          if (m.isWork) {
+            const dH = m.nDay + m.rDay + m.hDay;
+            const nH = m.nNight + m.rNight + m.hNight;
+            line.push(nH > 0 ? `${dH}N/${nH}D` : `${dH}h`);
+          } else {
+            line.push(STATUS_META[rec.status]?.short || rec.status);
+          }
+        }
+      }
+
+      const totH = rND + rNN + rRD + rRN + rHD + rHN;
+      const al = getEmployeeAnnualLeaveUsage(emp.id, attYear);
+      line.push(
+        rND.toFixed(1), rNN.toFixed(1),
+        rRD.toFixed(1), rRN.toFixed(1),
+        rHD.toFixed(1), rHN.toFixed(1),
+        totH.toFixed(1), al.used, al.remaining
+      );
+      rows.push(line);
+    });
+
+    const csvContent = '﻿' + rows.map(r => r.join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Bang_Cham_Cong_Tong_Hop_T${mStr}_${attYear}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(`📥 Đã xuất Excel (.CSV) Bảng Chấm Công Tháng ${mStr}/${attYear}`);
+  }
+
+  function exportBackupJSON() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ChamCong_Backup_${toIsoDate(new Date())}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('💾 Đã tải xuống file sao lưu JSON');
+  }
+
+  function importBackupJSON(e) {
+    if (!ensureUnlocked('khôi phục dữ liệu JSON')) {
+      e.target.value = '';
+      return;
+    }
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!validateLoadedState(parsed)) throw new Error('Schema không hợp lệ');
+        state = { ...state, ...parsed };
+        undoStack = [];
+        updateUndoButton();
+        persistState();
+        applyTheme(state.theme || 'mint', true);
+        syncDropdowns();
+        renderMatrix();
+        renderLeaveTab();
+        renderEmployeesTab();
+        toast('✅ Khôi phục dữ liệu từ file JSON thành công!');
+      } catch (err) {
+        toast('⚠️ File JSON không đúng định dạng ứng dụng!');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  /* ==========================================================================
+     12. DỮ LIỆU MẪU KHỞI TẠO BAN ĐẦU & BOOTSTRAP
+     ========================================================================== */
+  function initSampleData() {
+    state.employees = [
+      { id: 'emp_1', code: 'NV001', name: 'Nguyễn Minh Anh', dept: 'Kỹ Thuật', role: 'Trưởng nhóm', shiftId: 'sh_hc', quota: 12, status: 'ACTIVE' },
+      { id: 'emp_2', code: 'NV002', name: 'Trần Hoàng Nam', dept: 'Vận Hành', role: 'Kỹ sư trực ca', shiftId: 'sh_n8', quota: 14, status: 'ACTIVE' },
+      { id: 'emp_3', code: 'NV003', name: 'Lê Thu Hà', dept: 'Hành Chính', role: 'Chuyên viên', shiftId: 'sh_hc', quota: 12, status: 'ACTIVE' },
+      { id: 'emp_4', code: 'NV004', name: 'Phạm Quốc Bảo', dept: 'Sản Xuất', role: 'Tổ trưởng', shiftId: 'sh_n12', quota: 12, status: 'ACTIVE' }
+    ];
+
+    state.attendance = {};
+    for (let d = 1; d <= 26; d++) {
+      const dateStr = `2026-12-${String(d).padStart(2, '0')}`;
+      const defType = getDefaultDayType(dateStr);
+
+      if (d === 10 || d === 11) {
+        state.attendance[`emp_1|${dateStr}`] = { dayType: 'NORMAL', status: 'AL', timeIn: '', timeOut: '', breakMins: 0, leaveUnit: 1, note: 'Nghỉ phép năm' };
+      } else if (defType === 'NORMAL') {
+        state.attendance[`emp_1|${dateStr}`] = { dayType: 'NORMAL', status: 'WORK', timeIn: '08:00', timeOut: d % 6 === 0 ? '23:00' : '17:00', breakMins: 60, leaveUnit: 1, note: '' };
+      } else if (d === 12 || d === 25) {
+        state.attendance[`emp_1|${dateStr}`] = { dayType: defType, status: 'WORK', timeIn: '08:00', timeOut: '17:00', breakMins: 60, leaveUnit: 1, note: d === 25 ? 'Trực Lễ' : 'Trực Thứ 7' };
+      }
+
+      if (defType === 'NORMAL' || d === 19) {
+        state.attendance[`emp_2|${dateStr}`] = { dayType: defType, status: 'WORK', timeIn: '22:00', timeOut: '06:00', breakMins: 30, leaveUnit: 1, note: 'Ca đêm' };
+      }
+
+      if (defType === 'NORMAL') {
+        state.attendance[`emp_3|${dateStr}`] = { dayType: 'NORMAL', status: 'WORK', timeIn: '08:00', timeOut: '17:00', breakMins: 60, leaveUnit: 1, note: '' };
+      }
+
+      if (defType === 'NORMAL' && d % 2 === 1) {
+        state.attendance[`emp_4|${dateStr}`] = { dayType: 'NORMAL', status: 'WORK', timeIn: '18:00', timeOut: '06:00', breakMins: 60, leaveUnit: 1, note: 'Ca xoay 12h' };
+      }
+    }
+
+    state.leavePlans = [{
+      id: 'lp_init_1',
+      empId: 'emp_1',
+      dates: ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+      workingDates: ['2026-12-10', '2026-12-11'],
+      actualDays: 2,
+      leaveType: 'AL',
+      unit: 1,
+      reason: 'Nghỉ phép cuối tuần (miễn trừ T7 & CN)'
+    }];
+
+    persistState(true);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadCloudConfig();
+    loadInitialState();
+    applyTheme(state.theme || 'mint', true);
+    syncDropdowns();
+    applyAuthUIState();
+    renderMatrix();
+    renderLeaveTab();
+    renderEmployeesTab();
+    connectCloudLiveStream();
+
+    document.querySelectorAll('.modal-backdrop').forEach(b => {
+      b.addEventListener('click', (e) => {
+        if (e.target === b) b.classList.remove('open');
+      });
+    });
+  });
+</script>
+</body>
+</html>
